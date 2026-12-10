@@ -1,15 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
+
+type NavProps = {
+  onEnterDemise?: () => void
+}
 
 const links = [
   { href: '#top', label: 'Home' },
   { href: '#series', label: 'Series' },
-  { href: '#portal', label: 'Enter' },
-  { href: '#poem', label: 'Poem' },
+  { href: '/demise', label: 'Demise', demise: true },
   { href: '#shop', label: 'Shop' },
   { href: '#about', label: 'About' },
 ]
 
-export function Nav() {
+export function Nav({ onEnterDemise }: NavProps) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -29,6 +32,12 @@ export function Nav() {
 
   const close = () => setOpen(false)
 
+  const handleDemise = (e: MouseEvent) => {
+    e.preventDefault()
+    close()
+    onEnterDemise?.()
+  }
+
   return (
     <>
       <header className={`nav${scrolled ? ' is-scrolled' : ''}`}>
@@ -42,7 +51,13 @@ export function Nav() {
             <ul className="nav__links">
               {links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
+                  {link.demise ? (
+                    <a href="/demise" onClick={handleDemise}>
+                      {link.label}
+                    </a>
+                  ) : (
+                    <a href={link.href}>{link.label}</a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -74,9 +89,15 @@ export function Nav() {
         <ul className="nav__drawer-links">
           {links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} onClick={close}>
-                {link.label}
-              </a>
+              {link.demise ? (
+                <a href="/demise" onClick={handleDemise}>
+                  {link.label}
+                </a>
+              ) : (
+                <a href={link.href} onClick={close}>
+                  {link.label}
+                </a>
+              )}
             </li>
           ))}
           <li>

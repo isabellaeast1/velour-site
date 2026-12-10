@@ -7,7 +7,11 @@ const fadeUp = {
   transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] as const },
 }
 
-export function Series() {
+type SeriesProps = {
+  onEnterDemise?: () => void
+}
+
+export function Series({ onEnterDemise }: SeriesProps) {
   return (
     <section className="series" id="series" aria-labelledby="series-title">
       <div className="series__header">
@@ -23,13 +27,20 @@ export function Series() {
 
       <div className="series__feature">
         <motion.figure className="cover" {...fadeUp}>
-          <img
-            className="cover__image"
-            src="/images/demise-cover.png"
-            alt="Demise Book I cover — an ornate bronze hourglass holding a face in falling sand above a dark voyage"
-            width={720}
-            height={1080}
-          />
+          <button
+            type="button"
+            className="cover__link"
+            onClick={onEnterDemise}
+            aria-label="Enter Demise — The Riven"
+          >
+            <img
+              className="cover__image"
+              src="/images/demise-cover.png"
+              alt="Demise Book I cover — an ornate bronze hourglass holding a face in falling sand above a dark voyage"
+              width={720}
+              height={1080}
+            />
+          </button>
         </motion.figure>
 
         <motion.div
@@ -45,10 +56,15 @@ export function Series() {
             follow. Until then, this is the face of Book I — dark gothic
             hourglass, antique gold, and the long fall of sand.
           </p>
-          <a className="hero__cta" href="#shop">
-            <span className="hero__cta-dot" aria-hidden />
-            Coming soon
-          </a>
+          <div className="series__actions">
+            <button type="button" className="hero__cta" onClick={onEnterDemise}>
+              <span className="hero__cta-dot" aria-hidden />
+              Enter The Riven
+            </button>
+            <a className="series__soon" href="#shop">
+              Shop — Coming soon
+            </a>
+          </div>
         </motion.div>
       </div>
 
