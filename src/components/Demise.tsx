@@ -287,20 +287,9 @@ export function Demise({ onNavigateHome }: DemiseProps) {
                 aria-pressed={section.id === 'atlas' ? atlasOpen : active === section.id}
                 onClick={() => openSection(section.id)}
               >
-                {/* Visible chrome only for Atelier replacement; others are ghost hits over mock art */}
-                {section.id === 'atelier' ? (
-                  <>
-                    <span className="demise__hotspot-num">{section.num}</span>
-                    <span className="demise__hotspot-copy">
-                      <span className="demise__hotspot-title">{section.title}</span>
-                      <span className="demise__hotspot-blurb">{section.blurb}</span>
-                    </span>
-                  </>
-                ) : (
-                  <span className="sr-only">
-                    {section.title}. {section.blurb}
-                  </span>
-                )}
+                <span className="sr-only">
+                  {section.title}. {section.blurb}
+                </span>
               </button>
             )
           })}
