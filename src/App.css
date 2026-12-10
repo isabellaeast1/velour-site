@@ -778,89 +778,6 @@
   height: 100%;
 }
 
-.demise__title {
-  position: absolute;
-  z-index: 5;
-  left: 50%;
-  top: 69.5%;
-  transform: translateX(-50%);
-  margin: 0;
-  width: max-content;
-  max-width: 70%;
-  text-align: center;
-  pointer-events: none;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.55rem, 4.6vw, 2.65rem);
-  letter-spacing: 0.2em;
-  text-indent: 0.2em;
-  text-transform: uppercase;
-  color: #d8bc7e;
-  line-height: 1;
-  text-shadow:
-    0 0 10px rgba(8, 5, 4, 0.95),
-    0 0 22px rgba(8, 5, 4, 0.9),
-    0 2px 4px rgba(0, 0, 0, 0.9);
-}
-
-/* Soft oval haze — obscures baked-in Demise without a card/box */
-.demise__title::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -58%);
-  width: 150%;
-  height: 220%;
-  z-index: -1;
-  background: radial-gradient(
-    ellipse 58% 48% at 50% 48%,
-    rgba(10, 6, 4, 0.92) 0%,
-    rgba(10, 6, 4, 0.72) 38%,
-    rgba(10, 6, 4, 0.28) 68%,
-    transparent 82%
-  );
-  pointer-events: none;
-}
-
-.demise__atelier-name {
-  position: absolute;
-  z-index: 5;
-  top: 12%;
-  right: 4.5%;
-  margin: 0;
-  padding: 0.15rem 0.1rem;
-  pointer-events: none;
-  font-family: var(--font-display);
-  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #f0e6d2;
-  text-align: right;
-  text-shadow:
-    0 0 8px rgba(8, 5, 4, 0.95),
-    0 1px 2px rgba(0, 0, 0, 0.9);
-}
-
-/* Soft oval haze over baked-in Poetry — not a rectangular panel */
-.demise__atelier-name::before {
-  content: "";
-  position: absolute;
-  right: -8%;
-  top: -35%;
-  width: 145%;
-  height: 280%;
-  z-index: -1;
-  background: radial-gradient(
-    ellipse 55% 45% at 70% 40%,
-    rgba(10, 6, 4, 0.9) 0%,
-    rgba(10, 6, 4, 0.65) 42%,
-    rgba(10, 6, 4, 0.22) 70%,
-    transparent 84%
-  );
-  pointer-events: none;
-}
-
 .demise__hotspot {
   position: absolute;
   z-index: 6;
@@ -1178,15 +1095,6 @@
 }
 
 @media (max-width: 640px) {
-  .demise__title {
-    top: 69.5%;
-    font-size: clamp(1.35rem, 7vw, 1.9rem);
-  }
-
-  .demise__atelier-name {
-    font-size: 0.78rem;
-  }
-
   .demise__hit-nav {
     width: 48%;
   }

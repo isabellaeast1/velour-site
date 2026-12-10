@@ -194,10 +194,12 @@ export function Demise({ onNavigateHome }: DemiseProps) {
           <img
             className="demise__poster"
             src="/images/demise-riven.png"
-            alt="The Riven — gothic stained-glass portal with dual portraits in a gold ring."
-            width={586}
-            height={588}
+            alt="The Riven — gothic stained-glass portal with dual portraits in a gold ring. Between the pulse of life and the stillness of death."
+            width={1254}
+            height={1254}
           />
+
+          <h1 className="sr-only">The Riven</h1>
 
           <a
             className="demise__hit demise__hit--brand"
@@ -245,14 +247,6 @@ export function Demise({ onNavigateHome }: DemiseProps) {
             </a>
           </nav>
 
-          {/* Big portal title: The Riven (book is Demise) — text only, no panel */}
-          <h1 className="demise__title">The Riven</h1>
-
-          {/* Text-only stand-in over baked-in Poetry — no Coming soon, no box */}
-          <p className="demise__atelier-name" aria-hidden>
-            Atelier
-          </p>
-
           {sections.map((section) => {
             const isActive =
               active === section.id || (section.id === 'atlas' && atlasOpen)
@@ -261,7 +255,7 @@ export function Demise({ onNavigateHome }: DemiseProps) {
             }${section.inert ? ' is-inert' : ''}`
 
             if (section.inert) {
-              // Atelier: visually present via veil-word; inert hit, no Coming soon label
+              // Atelier is baked into the poster; keep the hit inert
               return (
                 <div
                   key={section.id}
