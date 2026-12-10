@@ -566,14 +566,36 @@
 .demise__riven::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -8% 0;
   z-index: 0;
   pointer-events: none;
-  background-color: #080605;
+  background-color: transparent;
   background-image: url('/images/moonflower-bg.png');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
+  background-attachment: fixed;
+  /* Soft vertical fade so the band never reads as a hard panel */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+}
+
+@media (max-width: 860px) {
+  .demise__riven::before {
+    background-attachment: scroll;
+  }
 }
 
 .demise__riven::after {
