@@ -191,52 +191,27 @@ export function Demise({ onNavigateHome }: DemiseProps) {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
-        <img
-          className="demise__intro-bg"
-          src="/images/demise-moonflower-bg.png"
-          alt=""
-          width={2400}
-          height={1400}
-          decoding="async"
-          aria-hidden
-        />
-
-        <div className="demise__intro-inner">
-          <motion.figure
-            className="demise__cover"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <img
-              src="/images/demise-cover.png"
-              alt="Demise Book I cover — an ornate bronze hourglass holding a face in falling sand above a dark voyage"
-              width={720}
-              height={1080}
-            />
-          </motion.figure>
-
-          <motion.div
-            className="demise__intro-copy"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <p className="demise__intro-label">Available · Ebook</p>
-            <h1 className="demise__intro-title" id="demise-title">
-              Demise
-            </h1>
-            <p className="demise__intro-meta">By Elena · The Demise series</p>
-            <p className="demise__intro-blurb">
+        <div className="demise__intro-visual">
+          <img
+            className="demise__intro-art"
+            src="/images/demise-moonflower-bg.png"
+            alt="Demise — Available ebook. Gothic hourglass cover beside soft white moonflowers on dark ground."
+            width={1951}
+            height={806}
+          />
+          <div className="sr-only">
+            <p>Available · Ebook</p>
+            <h1 id="demise-title">Demise</h1>
+            <p>By Elena · The Demise series</p>
+            <p>
               Gothic hourglass, antique gold, and the long fall of sand. Open
               the book to enter The Riven — characters, lexicon, atlas, and the
               account that begins it all.
             </p>
-            <a className="demise__intro-cta" href="#riven">
-              <span className="demise__intro-cta-dot" aria-hidden />
-              Enter The Riven
-            </a>
-          </motion.div>
+          </div>
+          <a className="demise__intro-cta-hit" href="#riven">
+            Enter The Riven
+          </a>
         </div>
 
         <motion.div
@@ -285,7 +260,7 @@ export function Demise({ onNavigateHome }: DemiseProps) {
             height={1254}
           />
 
-          <h1 className="sr-only">The Riven</h1>
+          <h2 className="sr-only">The Riven</h2>
 
           <a
             className="demise__hit demise__hit--brand"
@@ -341,7 +316,6 @@ export function Demise({ onNavigateHome }: DemiseProps) {
             }${section.inert ? ' is-inert' : ''}`
 
             if (section.inert) {
-              // Atelier is baked into the poster; keep the hit inert
               return (
                 <div
                   key={section.id}
