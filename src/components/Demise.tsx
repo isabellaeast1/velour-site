@@ -199,8 +199,9 @@ export function Demise({ onNavigateHome }: DemiseProps) {
             height={588}
           />
 
+          {/* Click targets over baked-in mock chrome */}
           <a
-            className="demise__home"
+            className="demise__hit demise__hit--brand"
             href="/"
             aria-label="Back to Velour home"
             onClick={(e) => {
@@ -209,53 +210,56 @@ export function Demise({ onNavigateHome }: DemiseProps) {
             }}
           />
 
-          <nav className="demise__nav" aria-label="Demise">
+          <nav className="demise__hit-nav" aria-label="Demise">
             <a
               href="/"
+              className="demise__hit demise__hit--home"
               onClick={(e) => {
                 e.preventDefault()
                 onNavigateHome?.()
               }}
             >
-              Home
+              <span className="sr-only">Home</span>
             </a>
             <a
               href="/#series"
+              className="demise__hit demise__hit--books"
               onClick={(e) => {
                 e.preventDefault()
                 onNavigateHome?.('series')
               }}
             >
-              Books
+              <span className="sr-only">Books</span>
             </a>
-            <a href="/demise" aria-current="page" className="is-current">
-              Demise
-            </a>
+            <span className="demise__hit demise__hit--demise" aria-current="page">
+              <span className="sr-only">Demise</span>
+            </span>
             <a
               href="/#about"
+              className="demise__hit demise__hit--journal"
               onClick={(e) => {
                 e.preventDefault()
                 onNavigateHome?.('about')
               }}
             >
-              Journal
+              <span className="sr-only">Journal</span>
             </a>
           </nav>
 
+          {/* Replace covered Demise title with The Riven */}
           <div className="demise__title">
-            <p className="demise__kicker">Demise</p>
             <h1>The Riven</h1>
-            <p className="demise__tag">
-              An account of faith, power, and obedience.
-            </p>
+            <p>An account of faith, power, and obedience.</p>
           </div>
 
           {sections.map((section) => {
-            const className = `demise__hotspot demise__hotspot--${section.position}${
+            const isActive =
               active === section.id || (section.id === 'atlas' && atlasOpen)
-                ? ' is-active'
-                : ''
-            }${section.inert ? ' is-inert' : ''}`
+            const className = `demise__hotspot demise__hotspot--${section.position}${
+              isActive ? ' is-active' : ''
+            }${section.inert ? ' is-inert' : ''}${
+              section.id === 'atelier' ? ' demise__hotspot--replace' : ' demise__hotspot--ghost'
+            }`
 
             if (section.inert) {
               return (
@@ -279,16 +283,24 @@ export function Demise({ onNavigateHome }: DemiseProps) {
                 key={section.id}
                 type="button"
                 className={className}
-                aria-pressed={
-                  section.id === 'atlas' ? atlasOpen : active === section.id
-                }
+                aria-label={`${section.title}. ${section.blurb}`}
+                aria-pressed={section.id === 'atlas' ? atlasOpen : active === section.id}
                 onClick={() => openSection(section.id)}
               >
-                <span className="demise__hotspot-num">{section.num}</span>
-                <span className="demise__hotspot-copy">
-                  <span className="demise__hotspot-title">{section.title}</span>
-                  <span className="demise__hotspot-blurb">{section.blurb}</span>
-                </span>
+                {/* Visible chrome only for Atelier replacement; others are ghost hits over mock art */}
+                {section.id === 'atelier' ? (
+                  <>
+                    <span className="demise__hotspot-num">{section.num}</span>
+                    <span className="demise__hotspot-copy">
+                      <span className="demise__hotspot-title">{section.title}</span>
+                      <span className="demise__hotspot-blurb">{section.blurb}</span>
+                    </span>
+                  </>
+                ) : (
+                  <span className="sr-only">
+                    {section.title}. {section.blurb}
+                  </span>
+                )}
               </button>
             )
           })}
@@ -340,9 +352,7 @@ export function Demise({ onNavigateHome }: DemiseProps) {
       </div>
 
       <AnimatePresence>
-        {atlasOpen ? (
-          <AtlasView onClose={() => setAtlasOpen(false)} />
-        ) : null}
+        {atlasOpen ? <AtlasView onClose={() => setAtlasOpen(false)} /> : null}
       </AnimatePresence>
     </div>
   )
