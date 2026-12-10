@@ -206,13 +206,12 @@
   display: block;
   width: auto;
   height: auto;
-  max-width: min(920px, 100%);
-  max-height: min(78svh, 980px);
+  max-width: min(1100px, 100%);
+  max-height: min(84svh, 1100px);
   object-fit: contain;
   object-position: center top;
   /* Keep the Demise-scene cover sharp — no blur, wash, or crop mush */
   filter: none;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
 }
 
 .hero__footer {
@@ -268,7 +267,7 @@
 
 @media (max-width: 720px) {
   .hero__cover {
-    max-height: min(68svh, 720px);
+    max-height: min(72svh, 820px);
   }
 }
 

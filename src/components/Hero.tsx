@@ -8,8 +8,8 @@ export function Hero() {
           className="hero__cover"
           src="/images/velour-homepage-cover.png"
           alt="Velour — a clawed hand reaches for a glowing orb among dark flowers"
-          width={1200}
-          height={1600}
+          width={1153}
+          height={1364}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
