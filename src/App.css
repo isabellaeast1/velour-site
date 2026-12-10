@@ -758,9 +758,9 @@
   position: absolute;
   z-index: 5;
   left: 50%;
-  top: 71.5%;
+  top: 68%;
   transform: translateX(-50%);
-  width: 42%;
+  width: 46%;
   text-align: center;
   pointer-events: none;
 }
@@ -860,10 +860,11 @@
 }
 
 .demise__hotspot--tr {
-  top: 10%;
-  right: 3.5%;
+  top: 9%;
+  right: 2.5%;
   flex-direction: row-reverse;
   text-align: right;
+  max-width: 36%;
 }
 
 .demise__hotspot--bl {
