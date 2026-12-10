@@ -185,11 +185,45 @@ export function Demise({ onNavigateHome }: DemiseProps) {
   return (
     <div className="demise" id="demise">
       <div className="demise__frame">
+        <motion.section
+          className="demise__synopsis"
+          aria-labelledby="synopsis-title"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="eyebrow">Book I · Synopsis</p>
+          <h2 className="demise__synopsis-title" id="synopsis-title">
+            My Moonflower
+          </h2>
+          <p className="demise__synopsis-credit">The account of Demise</p>
+
+          <div className="demise__synopsis-body">
+            {synopsis.map((stanza, i) => (
+              <p
+                key={i}
+                className={`demise__stanza${i === 0 ? ' demise__stanza--open' : ''}`}
+              >
+                {stanza.map((line) => (
+                  <span key={line} className="demise__line">
+                    {line}
+                  </span>
+                ))}
+              </p>
+            ))}
+          </div>
+
+          <a className="demise__continue" href="#riven">
+            Explore The Riven
+          </a>
+        </motion.section>
+
         <motion.div
           className="demise__canvas"
+          id="riven"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 0.15, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
           <img
             className="demise__poster"
@@ -296,35 +330,6 @@ export function Demise({ onNavigateHome }: DemiseProps) {
             <p className="demise__panel-blurb">{current.blurb}</p>
           </motion.div>
         ) : null}
-
-        <motion.section
-          className="demise__synopsis"
-          aria-labelledby="synopsis-title"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <p className="eyebrow">Book I · Synopsis</p>
-          <h2 className="demise__synopsis-title" id="synopsis-title">
-            My Moonflower
-          </h2>
-          <p className="demise__synopsis-credit">The account of Demise</p>
-
-          <div className="demise__synopsis-body">
-            {synopsis.map((stanza, i) => (
-              <p
-                key={i}
-                className={`demise__stanza${i === 0 ? ' demise__stanza--open' : ''}`}
-              >
-                {stanza.map((line) => (
-                  <span key={line} className="demise__line">
-                    {line}
-                  </span>
-                ))}
-              </p>
-            ))}
-          </div>
-        </motion.section>
       </div>
 
       <AnimatePresence>
