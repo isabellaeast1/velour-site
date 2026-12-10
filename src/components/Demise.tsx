@@ -46,7 +46,7 @@ const sections = [
     id: 'atelier',
     num: '02',
     title: 'Atelier',
-    blurb: 'Paper-from-scratch artwork — arriving later.',
+    blurb: 'Paper-from-scratch artwork.',
     inert: true,
     position: 'tr',
   },
@@ -167,7 +167,7 @@ export function Demise({ onNavigateHome }: DemiseProps) {
   const current = sections.find((s) => s.id === active)
 
   useEffect(() => {
-    document.title = 'Demise — The Riven · Velour by Elena'
+    document.title = 'The Riven · Demise · Velour by Elena'
     return () => {
       document.title = 'VELOUR — by Elena'
     }
@@ -194,12 +194,11 @@ export function Demise({ onNavigateHome }: DemiseProps) {
           <img
             className="demise__poster"
             src="/images/demise-riven.png"
-            alt="Demise — The Riven. Gothic stained-glass portal with dual portraits in a gold ring."
+            alt="The Riven — gothic stained-glass portal with dual portraits in a gold ring."
             width={586}
             height={588}
           />
 
-          {/* Click targets over baked-in mock chrome */}
           <a
             className="demise__hit demise__hit--brand"
             href="/"
@@ -246,35 +245,30 @@ export function Demise({ onNavigateHome }: DemiseProps) {
             </a>
           </nav>
 
-          {/* Replace covered Demise title with The Riven */}
-          <div className="demise__title">
-            <h1>The Riven</h1>
-            <p>An account of faith, power, and obedience.</p>
-          </div>
+          {/* Big portal title: The Riven (book is Demise) — text only, no panel */}
+          <h1 className="demise__title">The Riven</h1>
+
+          {/* Text-only stand-in over baked-in Poetry — no Coming soon, no box */}
+          <p className="demise__atelier-name" aria-hidden>
+            Atelier
+          </p>
 
           {sections.map((section) => {
             const isActive =
               active === section.id || (section.id === 'atlas' && atlasOpen)
             const className = `demise__hotspot demise__hotspot--${section.position}${
               isActive ? ' is-active' : ''
-            }${section.inert ? ' is-inert' : ''}${
-              section.id === 'atelier' ? ' demise__hotspot--replace' : ' demise__hotspot--ghost'
-            }`
+            }${section.inert ? ' is-inert' : ''}`
 
             if (section.inert) {
+              // Atelier: visually present via veil-word; inert hit, no Coming soon label
               return (
                 <div
                   key={section.id}
                   className={className}
                   aria-disabled="true"
-                  title="Atelier arrives with the art"
-                >
-                  <span className="demise__hotspot-num">{section.num}</span>
-                  <span className="demise__hotspot-copy">
-                    <span className="demise__hotspot-title">{section.title}</span>
-                    <span className="demise__hotspot-blurb">{section.blurb}</span>
-                  </span>
-                </div>
+                  aria-label="Atelier"
+                />
               )
             }
 
@@ -306,7 +300,6 @@ export function Demise({ onNavigateHome }: DemiseProps) {
             <p className="demise__panel-num">{current.num}</p>
             <h2 className="demise__panel-title">{current.title}</h2>
             <p className="demise__panel-blurb">{current.blurb}</p>
-            <p className="demise__panel-note">Archive pages coming soon.</p>
           </motion.div>
         ) : null}
 
