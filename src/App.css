@@ -578,28 +578,24 @@
 /* Large blurred moonflower plates in the letterbox gutters */
 .demise__riven-cascade {
   position: absolute;
-  top: 50%;
+  top: 0;
+  bottom: 0;
   z-index: 1;
-  height: min(130%, 58rem);
-  transform: translateY(-50%);
-  object-fit: cover;
+  /* Fill the gutter box — cover was cropping the inner blooms */
+  width: clamp(18rem, 42vw, 34rem);
+  height: 100%;
+  object-fit: fill;
   pointer-events: none;
   opacity: 1;
-  /* Cream blooms — readable as flowers, not blown-out white */
-  filter: saturate(1.08) brightness(1.05) contrast(1.04);
+  filter: saturate(1.08) brightness(1.06) contrast(1.04);
 }
 
 .demise__riven-cascade--left {
   left: 0;
-  object-position: left center;
-  /* Cover full letterbox + tuck under poster so no black gap remains */
-  width: clamp(16rem, 38vw, 32rem);
 }
 
 .demise__riven-cascade--right {
   right: 0;
-  object-position: right center;
-  width: clamp(16rem, 38vw, 32rem);
 }
 
 .demise__frame {
