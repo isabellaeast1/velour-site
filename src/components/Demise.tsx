@@ -218,6 +218,7 @@ export function Demise({ onNavigateHome }: DemiseProps) {
         </div>
       </motion.section>
 
+      <section className="demise__riven" aria-label="The Riven">
       <div className="demise__frame">
         <motion.div
           className="demise__canvas"
@@ -295,6 +296,7 @@ export function Demise({ onNavigateHome }: DemiseProps) {
           </motion.div>
         ) : null}
       </div>
+      </section>
 
       <AnimatePresence>
         {atlasOpen ? <AtlasView onClose={() => setAtlasOpen(false)} /> : null}
