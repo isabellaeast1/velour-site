@@ -2,7 +2,11 @@ import { motion } from 'framer-motion'
 
 export function About() {
   return (
-    <section className="about" id="about" aria-labelledby="about-title">
+    <section
+      className="about moonflower-ground"
+      id="about"
+      aria-labelledby="about-title"
+    >
       <motion.div
         className="about__inner"
         initial={{ opacity: 0, y: 24 }}

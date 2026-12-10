@@ -71,7 +71,7 @@ export default function App() {
   }
 
   return (
-    <div className="site moonflower-ground">
+    <div className="site">
       <Nav />
       <main>
         <Hero />

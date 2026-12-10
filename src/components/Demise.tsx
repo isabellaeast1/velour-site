@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useId, useState } from 'react'
+import { BookFeature } from './BookFeature'
 
 const synopsis = [
   [
@@ -184,52 +185,9 @@ export function Demise({ onNavigateHome }: DemiseProps) {
 
   return (
     <div className="demise moonflower-ground" id="demise">
-      <motion.section
-        className="demise__intro"
-        aria-labelledby="demise-title"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="book-feature">
-          <motion.figure
-            className="cover book-feature__cover"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <img
-              className="cover__image"
-              src="/images/demise-cover.png"
-              alt="Demise Book I cover — an ornate bronze hourglass holding a face in falling sand above a dark voyage"
-              width={720}
-              height={1080}
-            />
-          </motion.figure>
-
-          <motion.div
-            className="book-feature__copy"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <p className="book-feature__label">Available · Ebook</p>
-            <h1 className="book-feature__title" id="demise-title">
-              Demise
-            </h1>
-            <p className="book-feature__meta">By Elena · The Demise series</p>
-            <p className="book-feature__blurb">
-              Gothic hourglass, antique gold, and the long fall of sand. Open
-              the book to enter The Riven — characters, lexicon, atlas, and the
-              account that begins it all.
-            </p>
-            <a className="hero__cta book-feature__cta" href="#riven">
-              <span className="hero__cta-dot" aria-hidden />
-              Enter The Riven
-            </a>
-          </motion.div>
-        </div>
-      </motion.section>
+      <section className="demise__intro" aria-labelledby="demise-title">
+        <BookFeature titleId="demise-title" href="#riven" />
+      </section>
 
       <motion.section
         className="demise__synopsis"
@@ -260,6 +218,23 @@ export function Demise({ onNavigateHome }: DemiseProps) {
         </div>
       </motion.section>
 
+      <section className="demise__riven" aria-label="The Riven">
+        <img
+          className="demise__riven-cascade demise__riven-cascade--left"
+          src="/images/riven-cascade-left.png"
+          alt=""
+          aria-hidden="true"
+          width={520}
+          height={1100}
+        />
+        <img
+          className="demise__riven-cascade demise__riven-cascade--right"
+          src="/images/riven-cascade-right.png"
+          alt=""
+          aria-hidden="true"
+          width={520}
+          height={1100}
+        />
       <div className="demise__frame">
         <motion.div
           className="demise__canvas"
@@ -270,10 +245,10 @@ export function Demise({ onNavigateHome }: DemiseProps) {
         >
           <img
             className="demise__poster"
-            src="/images/demise-riven.png"
-            alt="The Riven — gothic stained-glass portal with dual portraits in a gold ring. Between the pulse of life and the stillness of death."
-            width={1254}
-            height={1254}
+            src="/images/demise-riven.jpg"
+            alt="The Riven — bindweed-framed stained-glass portal with dual portraits. Between the living and the dead, where time runs slower."
+            width={1024}
+            height={857}
           />
 
           <h2 className="sr-only">The Riven</h2>
@@ -287,42 +262,6 @@ export function Demise({ onNavigateHome }: DemiseProps) {
               onNavigateHome?.()
             }}
           />
-
-          <nav className="demise__hit-nav" aria-label="Demise">
-            <a
-              href="/"
-              className="demise__hit demise__hit--home"
-              onClick={(e) => {
-                e.preventDefault()
-                onNavigateHome?.()
-              }}
-            >
-              <span className="sr-only">Home</span>
-            </a>
-            <a
-              href="/#series"
-              className="demise__hit demise__hit--books"
-              onClick={(e) => {
-                e.preventDefault()
-                onNavigateHome?.('series')
-              }}
-            >
-              <span className="sr-only">Books</span>
-            </a>
-            <span className="demise__hit demise__hit--demise" aria-current="page">
-              <span className="sr-only">Demise</span>
-            </span>
-            <a
-              href="/#about"
-              className="demise__hit demise__hit--journal"
-              onClick={(e) => {
-                e.preventDefault()
-                onNavigateHome?.('about')
-              }}
-            >
-              <span className="sr-only">Journal</span>
-            </a>
-          </nav>
 
           {sections.map((section) => {
             const isActive =
@@ -373,6 +312,7 @@ export function Demise({ onNavigateHome }: DemiseProps) {
           </motion.div>
         ) : null}
       </div>
+      </section>
 
       <AnimatePresence>
         {atlasOpen ? <AtlasView onClose={() => setAtlasOpen(false)} /> : null}
