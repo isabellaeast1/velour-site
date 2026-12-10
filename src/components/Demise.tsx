@@ -219,6 +219,22 @@ export function Demise({ onNavigateHome }: DemiseProps) {
       </motion.section>
 
       <section className="demise__riven" aria-label="The Riven">
+        <img
+          className="demise__riven-cascade demise__riven-cascade--left"
+          src="/images/riven-cascade-left.png"
+          alt=""
+          aria-hidden="true"
+          width={520}
+          height={1100}
+        />
+        <img
+          className="demise__riven-cascade demise__riven-cascade--right"
+          src="/images/riven-cascade-right.png"
+          alt=""
+          aria-hidden="true"
+          width={520}
+          height={1100}
+        />
       <div className="demise__frame">
         <motion.div
           className="demise__canvas"

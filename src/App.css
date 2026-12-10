@@ -550,7 +550,7 @@
   width: min(1100px, 100%);
 }
 
-/* Full-bleed Riven band — moonflower fills left/right gutters (no plain black) */
+/* Full-bleed Riven band — visible cascading blooms fill left/right gutters */
 .demise__riven {
   position: relative;
   width: 100%;
@@ -561,76 +561,49 @@
   padding: clamp(1.25rem, 3vw, 2.5rem) 0 clamp(2rem, 5vw, 3.5rem);
   isolation: isolate;
   overflow: hidden;
-}
-
-.demise__riven::before {
-  content: '';
-  position: absolute;
-  inset: -8% 0;
-  z-index: 0;
-  pointer-events: none;
-  background-color: transparent;
+  background-color: #080605;
   background-image: url('/images/moonflower-bg.png');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  /* Soft vertical fade so the band never reads as a hard panel */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 12%,
-    #000 88%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 12%,
-    #000 88%,
-    transparent 100%
-  );
 }
 
 @media (max-width: 860px) {
-  .demise__riven::before {
+  .demise__riven {
     background-attachment: scroll;
   }
 }
 
-.demise__riven::after {
-  content: '';
+/* Large blurred moonflower plates in the letterbox gutters */
+.demise__riven-cascade {
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  top: 50%;
+  z-index: 1;
+  height: min(125%, 56rem);
+  transform: translateY(-50%);
+  object-fit: cover;
   pointer-events: none;
-  /* Extra soft side cascades so gutters never read as flat black */
-  background:
-    radial-gradient(
-      42% 70% at 0% 55%,
-      rgba(232, 224, 208, 0.16),
-      transparent 70%
-    ),
-    radial-gradient(
-      42% 70% at 100% 50%,
-      rgba(232, 224, 208, 0.14),
-      transparent 70%
-    ),
-    radial-gradient(
-      28% 40% at 8% 85%,
-      rgba(244, 239, 230, 0.1),
-      transparent 75%
-    ),
-    radial-gradient(
-      28% 40% at 92% 80%,
-      rgba(244, 239, 230, 0.1),
-      transparent 75%
-    );
+  opacity: 1;
+  filter: saturate(1.12) brightness(1.22) contrast(1.06);
+}
+
+.demise__riven-cascade--left {
+  left: 0;
+  object-position: left center;
+  /* Wide enough to fill letterbox gutters and tuck under the poster */
+  width: clamp(14rem, 30vw, 26rem);
+}
+
+.demise__riven-cascade--right {
+  right: 0;
+  object-position: right center;
+  width: clamp(14rem, 30vw, 26rem);
 }
 
 .demise__frame {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: min(980px, 100%);
   display: flex;
   flex-direction: column;
