@@ -1,71 +1,36 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { motion } from 'framer-motion'
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  })
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
-  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35])
-
   return (
-    <section className="hero" id="top" ref={ref} aria-label="Velour by Elena">
-      <motion.div className="hero__atmosphere" style={{ y }} aria-hidden>
-        <img
-          className="hero__cover-bg"
-          src="/images/demise-cover.png"
-          alt=""
-          width={1200}
-          height={1800}
+    <section className="hero" id="top" aria-label="Velour by Elena">
+      <div className="hero__media">
+        <motion.img
+          className="hero__cover"
+          src="/images/velour-homepage-cover-wide.png"
+          alt="Velour — a clawed hand reaches for a glowing orb among dark flowers"
+          width={1619}
+          height={971}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         />
-      </motion.div>
-      <div className="hero__veil" aria-hidden />
+      </div>
 
-      <motion.div className="hero__content" style={{ opacity }}>
-        <motion.div
-          className="hero__brand"
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <h1 className="hero__mark">Velour</h1>
-          <p className="hero__by">By Elena</p>
-        </motion.div>
-
-        <motion.div
-          className="hero__rule"
-          aria-hidden
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 0.7 }}
-          transition={{ delay: 0.45, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        />
-
-        <motion.p
-          className="hero__line"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.55, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-        >
-          Demise — a dark literary series where time runs out in gold and shadow.
-        </motion.p>
-
-        <motion.a
-          className="hero__cta"
-          href="#shop"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.85, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        >
+      <motion.div
+        className="hero__footer"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.25, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <h1 className="sr-only">Velour by Elena</h1>
+        <p className="hero__line">
+          Dark literary books — ruin, romance, and the quiet violence of time.
+        </p>
+        <a className="hero__cta" href="#series">
           <span className="hero__cta-dot" aria-hidden />
-          Shop Book I — Coming soon
-        </motion.a>
+          Browse the books
+        </a>
       </motion.div>
-
-      <p className="hero__scroll" aria-hidden>
-        Scroll
-      </p>
     </section>
   )
 }

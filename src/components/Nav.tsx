@@ -2,10 +2,8 @@ import { useEffect, useState } from 'react'
 
 const links = [
   { href: '#top', label: 'Home' },
-  { href: '#series', label: 'Series' },
-  { href: '#portal', label: 'Enter' },
-  { href: '#poem', label: 'Poem' },
-  { href: '#shop', label: 'Shop' },
+  { href: '#series', label: 'Books' },
+  { href: '#series', label: 'Shop' },
   { href: '#about', label: 'About' },
 ]
 
@@ -48,10 +46,6 @@ export function Nav() {
             </ul>
           </nav>
 
-          <a className="nav__cta" href="#shop">
-            Coming soon
-          </a>
-
           <button
             type="button"
             className={`nav__menu-btn${open ? ' is-open' : ''}`}
@@ -79,11 +73,6 @@ export function Nav() {
               </a>
             </li>
           ))}
-          <li>
-            <a href="#shop" onClick={close}>
-              Coming soon
-            </a>
-          </li>
         </ul>
       </div>
     </>

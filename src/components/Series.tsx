@@ -7,62 +7,93 @@ const fadeUp = {
   transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] as const },
 }
 
-export function Series() {
+const comingSoon = [
+  {
+    title: 'An unbidden Light',
+    genre: 'Vampire romance',
+    blurb: 'A romance of hunger, invitation, and light that arrives unasked.',
+  },
+  {
+    title: 'petals',
+    genre: 'Poetry',
+    blurb: 'A poetry book that correlates to the Demise series.',
+  },
+] as const
+
+type SeriesProps = {
+  onEnterDemise?: () => void
+}
+
+export function Series({ onEnterDemise }: SeriesProps) {
   return (
     <section className="series" id="series" aria-labelledby="series-title">
       <div className="series__header">
-        <p className="eyebrow">The series</p>
+        <p className="eyebrow">The shelf</p>
         <h2 className="section-title" id="series-title">
-          Demise
+          Books
         </h2>
         <p className="lede">
-          An ebook series of ruin, reckoning, and the quiet violence of time.
-          Book I opens the hourglass.
+          Dark literary titles from Velour by Elena. Demise is open — the rest
+          of the shelf arrives soon.
         </p>
       </div>
 
-      <div className="series__feature">
-        <motion.figure className="cover" {...fadeUp}>
-          <img
-            className="cover__image"
-            src="/images/demise-cover.png"
-            alt="Demise Book I cover — an ornate bronze hourglass holding a face in falling sand above a dark voyage"
-            width={720}
-            height={1080}
-          />
+      <div className="book-feature series__feature">
+        <motion.figure className="cover book-feature__cover" {...fadeUp}>
+          <button
+            type="button"
+            className="cover__link"
+            onClick={onEnterDemise}
+            aria-label="Open Demise — The Riven"
+          >
+            <img
+              className="cover__image"
+              src="/images/demise-cover.png"
+              alt="Demise Book I cover — an ornate bronze hourglass holding a face in falling sand above a dark voyage"
+              width={720}
+              height={1080}
+            />
+          </button>
         </motion.figure>
 
         <motion.div
-          className="series__copy"
+          className="book-feature__copy"
           {...fadeUp}
           transition={{ ...fadeUp.transition, delay: 0.12 }}
         >
-          <p className="series__book-label">Book I · Ebook</p>
-          <h3 className="series__book-title">Demise</h3>
-          <p className="series__meta">By Elena · Velour</p>
-          <p className="lede">
-            Cover art locked. Interior manuscript and final ebook production
-            follow. Until then, this is the face of Book I — dark gothic
-            hourglass, antique gold, and the long fall of sand.
+          <p className="book-feature__label">Available · Ebook</p>
+          <h3 className="book-feature__title">Demise</h3>
+          <p className="book-feature__meta">By Elena · The Demise series</p>
+          <p className="book-feature__blurb">
+            Gothic hourglass, antique gold, and the long fall of sand. Open the
+            book to enter The Riven — characters, lexicon, atlas, and the
+            account that begins it all.
           </p>
-          <a className="hero__cta" href="#shop">
+          <button
+            type="button"
+            className="hero__cta book-feature__cta"
+            onClick={onEnterDemise}
+          >
             <span className="hero__cta-dot" aria-hidden />
-            Coming soon
-          </a>
+            Enter The Riven
+          </button>
         </motion.div>
       </div>
 
-      <div className="series__teases" aria-label="Later books">
-        <div className="tease">
-          <span className="tease__num">II</span>
-          <span className="tease__title">Untitled</span>
-          <span className="tease__status">Coming</span>
-        </div>
-        <div className="tease">
-          <span className="tease__num">III</span>
-          <span className="tease__title">Untitled</span>
-          <span className="tease__status">Coming</span>
-        </div>
+      <div className="series__teases" aria-label="Coming soon books">
+        {comingSoon.map((book) => (
+          <article key={book.title} className="tease">
+            <div className="tease__placeholder" aria-hidden>
+              <span className="tease__mark">Velour</span>
+            </div>
+            <div className="tease__body">
+              <p className="tease__genre">{book.genre}</p>
+              <h3 className="tease__title">{book.title}</h3>
+              <p className="tease__blurb">{book.blurb}</p>
+            </div>
+            <span className="tease__status">Coming soon</span>
+          </article>
+        ))}
       </div>
     </section>
   )
