@@ -5,7 +5,7 @@
   background-color: #080605;
   background-image: url('/images/moonflower-bg.png');
   background-size: cover;
-  background-position: center top;
+  background-position: center center;
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
@@ -973,14 +973,53 @@
 .demise__synopsis {
   position: relative;
   z-index: 1;
-  width: min(42rem, 100%);
+  width: min(1180px, 100%);
   margin: 0 auto;
-  padding: 0 clamp(1rem, 3vw, 1.5rem);
+  padding: 0 clamp(0.75rem, 2vw, 1.25rem);
+  display: grid;
+  grid-template-columns: minmax(7rem, 15rem) minmax(0, 38rem) minmax(7rem, 15rem);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.5vw, 2rem);
+}
+
+.demise__synopsis-side {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(70svh, 36rem);
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+  /* Soft blend into moonflower dark ground */
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.45));
+}
+
+.demise__synopsis-side--crow {
+  object-position: center right;
+}
+
+.demise__synopsis-side--reaper {
+  object-position: center left;
+}
+
+.demise__synopsis-core {
+  width: 100%;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.85rem;
+  /* Keep poem readable over atmosphere / side art */
+  padding: 1.25rem 0.85rem;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 6, 5, 0.18) 0%,
+    rgba(8, 6, 5, 0.42) 40%,
+    rgba(8, 6, 5, 0.42) 100%
+  );
 }
 
 .demise__synopsis-title {
@@ -1007,6 +1046,34 @@
   gap: 2rem;
   width: 100%;
   text-align: left;
+}
+
+@media (max-width: 820px) {
+  .demise__synopsis {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.25rem;
+  }
+
+  .demise__synopsis-side {
+    max-height: 12rem;
+    width: min(10.5rem, 100%);
+    justify-self: center;
+  }
+
+  .demise__synopsis-side--crow {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .demise__synopsis-side--reaper {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .demise__synopsis-core {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }
 
 .demise__stanza {

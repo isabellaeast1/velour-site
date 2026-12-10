@@ -221,26 +221,48 @@ export function Demise({ onNavigateHome }: DemiseProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="eyebrow">Book I · Synopsis</p>
-          <h2 className="demise__synopsis-title" id="synopsis-title">
-            My Moonflower
-          </h2>
-          <p className="demise__synopsis-credit">The account of Demise</p>
+          <img
+            className="demise__synopsis-side demise__synopsis-side--crow"
+            src="/images/synopsis-side-crow-scythe.png"
+            alt=""
+            width={1052}
+            height={1494}
+            decoding="async"
+            aria-hidden
+          />
 
-          <div className="demise__synopsis-body">
-            {synopsis.map((stanza, i) => (
-              <p
-                key={i}
-                className={`demise__stanza${i === 0 ? ' demise__stanza--open' : ''}`}
-              >
-                {stanza.map((line) => (
-                  <span key={line} className="demise__line">
-                    {line}
-                  </span>
-                ))}
-              </p>
-            ))}
+          <div className="demise__synopsis-core">
+            <p className="eyebrow">Book I · Synopsis</p>
+            <h2 className="demise__synopsis-title" id="synopsis-title">
+              My Moonflower
+            </h2>
+            <p className="demise__synopsis-credit">The account of Demise</p>
+
+            <div className="demise__synopsis-body">
+              {synopsis.map((stanza, i) => (
+                <p
+                  key={i}
+                  className={`demise__stanza${i === 0 ? ' demise__stanza--open' : ''}`}
+                >
+                  {stanza.map((line) => (
+                    <span key={line} className="demise__line">
+                      {line}
+                    </span>
+                  ))}
+                </p>
+              ))}
+            </div>
           </div>
+
+          <img
+            className="demise__synopsis-side demise__synopsis-side--reaper"
+            src="/images/synopsis-side-reaper.png"
+            alt=""
+            width={1086}
+            height={1448}
+            decoding="async"
+            aria-hidden
+          />
         </motion.div>
       </motion.section>
 
