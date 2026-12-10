@@ -74,9 +74,6 @@ export function Series({ onEnterDemise }: SeriesProps) {
               <span className="hero__cta-dot" aria-hidden />
               Enter The Riven
             </button>
-            <a className="series__soon" href="#shop">
-              Shop — Coming soon
-            </a>
           </div>
         </motion.div>
       </div>

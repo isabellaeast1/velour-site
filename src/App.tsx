@@ -6,7 +6,6 @@ import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
 import { Series } from './components/Series'
-import { Shop } from './components/Shop'
 
 function readRoute(): 'home' | 'demise' {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
@@ -77,7 +76,6 @@ export default function App() {
       <main>
         <Hero />
         <Series onEnterDemise={goDemise} />
-        <Shop />
         <About />
       </main>
       <Footer />
