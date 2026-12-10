@@ -183,7 +183,7 @@ export function Demise({ onNavigateHome }: DemiseProps) {
   }
 
   return (
-    <div className="demise" id="demise">
+    <div className="demise moonflower-ground" id="demise">
       <motion.section
         className="demise__intro"
         aria-labelledby="demise-title"
