@@ -315,26 +315,74 @@
   gap: 1rem;
 }
 
-.series__feature {
-  width: var(--content);
+/* Shared Demise card: cover left + copy right on moonflower ground */
+.book-feature {
+  width: min(980px, var(--content));
   margin-inline: auto;
   display: grid;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(2.25rem, 6vw, 5rem);
   align-items: center;
+  padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+}
+
+.book-feature__cover {
+  margin-inline: auto;
+}
+
+.book-feature__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  text-align: left;
+  max-width: 28rem;
+}
+
+.book-feature__label {
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(232, 220, 196, 0.72);
+}
+
+.book-feature__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: #f4efe6;
+}
+
+.book-feature__meta {
+  font-size: 0.98rem;
+  color: rgba(232, 220, 196, 0.72);
+}
+
+.book-feature__blurb {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 2vw, 1.18rem);
+  line-height: 1.7;
+  color: rgba(244, 239, 230, 0.88);
+}
+
+.book-feature__cta {
+  margin-top: 0.85rem;
 }
 
 .cover {
   position: relative;
   aspect-ratio: 2 / 3;
-  max-width: 380px;
+  max-width: 300px;
   width: 100%;
   margin-inline: auto;
-  border: 1px solid rgba(184, 149, 94, 0.28);
+  border: 1px solid rgba(232, 220, 196, 0.28);
   overflow: hidden;
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.6),
-    0 28px 60px rgba(0, 0, 0, 0.55),
-    0 0 80px rgba(140, 102, 58, 0.08);
+    0 28px 60px rgba(0, 0, 0, 0.55);
 }
 
 .cover__link {
@@ -355,41 +403,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.series__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem 1.5rem;
-}
-
-.series__copy {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  text-align: center;
-}
-
-.series__book-label {
-  font-size: 0.68rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-}
-
-.series__book-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.series__meta {
-  font-size: 0.85rem;
-  color: var(--ink-muted);
 }
 
 .series__teases {
@@ -471,13 +484,13 @@
 }
 
 @media (min-width: 860px) {
-  .series__feature {
-    grid-template-columns: minmax(240px, 340px) 1fr;
+  .book-feature {
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    justify-content: center;
   }
 
-  .series__copy {
-    text-align: left;
-    align-items: flex-start;
+  .book-feature__cover {
+    margin-inline: 0;
   }
 
   .series__teases {
@@ -585,53 +598,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(2rem, 5vw, 3.5rem);
-  padding: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  gap: clamp(3rem, 7vw, 5rem);
+  padding: clamp(3rem, 8vw, 5.5rem) clamp(1.25rem, 4vw, 2rem)
+    clamp(2rem, 5vw, 3.5rem);
   background: transparent;
 }
 
-.demise__intro-visual {
-  position: relative;
-  width: 100%;
-  line-height: 0;
-}
-
-.demise__intro-visual::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: clamp(2.5rem, 8vw, 4.5rem);
-  background: linear-gradient(180deg, transparent, rgba(8, 6, 5, 0.92));
-  pointer-events: none;
-}
-
-.demise__intro-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* Sharp mock art — soft white moonflowers already baked in */
-  filter: none;
-}
-
-.demise__intro-cta-hit {
-  position: absolute;
-  /* Approximate Enter The Riven button in the mock */
-  left: 42.5%;
-  top: 68%;
-  width: 24%;
-  height: 12%;
-  z-index: 2;
-  font-size: 0;
-  color: transparent;
-  border: 1px solid transparent;
-  border-radius: 2px;
-}
-
-.demise__intro-cta-hit:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
+.demise__intro .book-feature {
+  width: min(980px, 100%);
 }
 
 .demise__frame {
@@ -643,12 +617,11 @@
   margin-top: clamp(1.5rem, 4vw, 2.75rem);
 }
 
-@media (max-width: 760px) {
-  .demise__intro-cta-hit {
-    left: 28%;
-    top: 70%;
-    width: 48%;
-    height: 10%;
+@media (max-width: 859px) {
+  .book-feature__copy {
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
   }
 }
 
@@ -973,63 +946,14 @@
 .demise__synopsis {
   position: relative;
   z-index: 1;
-  width: min(1180px, 100%);
+  width: min(42rem, 100%);
   margin: 0 auto;
-  padding: 0 clamp(0.75rem, 2vw, 1.25rem);
-  display: grid;
-  grid-template-columns: minmax(7rem, 15rem) minmax(0, 38rem) minmax(7rem, 15rem);
-  align-items: center;
-  justify-content: center;
-  gap: clamp(0.75rem, 2.5vw, 2rem);
-}
-
-.demise__synopsis-side {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: min(70svh, 36rem);
-  object-fit: contain;
-  object-position: center;
-  pointer-events: none;
-  user-select: none;
-  /* Soft blend into moonflower dark ground — no hard panel edges */
-  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.35));
-  -webkit-mask-image: radial-gradient(
-    ellipse 72% 78% at 50% 48%,
-    #000 42%,
-    transparent 88%
-  );
-  mask-image: radial-gradient(
-    ellipse 72% 78% at 50% 48%,
-    #000 42%,
-    transparent 88%
-  );
-}
-
-.demise__synopsis-side--crow {
-  object-position: center right;
-}
-
-.demise__synopsis-side--reaper {
-  object-position: center left;
-}
-
-.demise__synopsis-core {
-  width: 100%;
+  padding: 0 clamp(1rem, 3vw, 1.5rem);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.85rem;
-  /* Keep poem readable over atmosphere / side art */
-  padding: 1.25rem 0.85rem;
-  border-radius: 2px;
-  background: linear-gradient(
-    180deg,
-    rgba(8, 6, 5, 0.18) 0%,
-    rgba(8, 6, 5, 0.42) 40%,
-    rgba(8, 6, 5, 0.42) 100%
-  );
 }
 
 .demise__synopsis-title {
@@ -1056,34 +980,6 @@
   gap: 2rem;
   width: 100%;
   text-align: left;
-}
-
-@media (max-width: 820px) {
-  .demise__synopsis {
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem 1.25rem;
-  }
-
-  .demise__synopsis-side {
-    max-height: 12rem;
-    width: min(10.5rem, 100%);
-    justify-self: center;
-  }
-
-  .demise__synopsis-side--crow {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .demise__synopsis-side--reaper {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .demise__synopsis-core {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
 }
 
 .demise__stanza {

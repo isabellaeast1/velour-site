@@ -191,27 +191,43 @@ export function Demise({ onNavigateHome }: DemiseProps) {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="demise__intro-visual">
-          <img
-            className="demise__intro-art"
-            src="/images/demise-moonflower-bg.png"
-            alt="Demise — Available ebook. Gothic hourglass cover beside soft white moonflowers on dark ground."
-            width={1951}
-            height={806}
-          />
-          <div className="sr-only">
-            <p>Available · Ebook</p>
-            <h1 id="demise-title">Demise</h1>
-            <p>By Elena · The Demise series</p>
-            <p>
+        <div className="book-feature">
+          <motion.figure
+            className="cover book-feature__cover"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <img
+              className="cover__image"
+              src="/images/demise-cover.png"
+              alt="Demise Book I cover — an ornate bronze hourglass holding a face in falling sand above a dark voyage"
+              width={720}
+              height={1080}
+            />
+          </motion.figure>
+
+          <motion.div
+            className="book-feature__copy"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="book-feature__label">Available · Ebook</p>
+            <h1 className="book-feature__title" id="demise-title">
+              Demise
+            </h1>
+            <p className="book-feature__meta">By Elena · The Demise series</p>
+            <p className="book-feature__blurb">
               Gothic hourglass, antique gold, and the long fall of sand. Open
               the book to enter The Riven — characters, lexicon, atlas, and the
               account that begins it all.
             </p>
-          </div>
-          <a className="demise__intro-cta-hit" href="#riven">
-            Enter The Riven
-          </a>
+            <a className="hero__cta book-feature__cta" href="#riven">
+              <span className="hero__cta-dot" aria-hidden />
+              Enter The Riven
+            </a>
+          </motion.div>
         </div>
 
         <motion.div
@@ -221,48 +237,26 @@ export function Demise({ onNavigateHome }: DemiseProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
-          <img
-            className="demise__synopsis-side demise__synopsis-side--crow"
-            src="/images/synopsis-side-crow-scythe.png"
-            alt=""
-            width={1052}
-            height={1494}
-            decoding="async"
-            aria-hidden
-          />
+          <p className="eyebrow">Book I · Synopsis</p>
+          <h2 className="demise__synopsis-title" id="synopsis-title">
+            My Moonflower
+          </h2>
+          <p className="demise__synopsis-credit">The account of Demise</p>
 
-          <div className="demise__synopsis-core">
-            <p className="eyebrow">Book I · Synopsis</p>
-            <h2 className="demise__synopsis-title" id="synopsis-title">
-              My Moonflower
-            </h2>
-            <p className="demise__synopsis-credit">The account of Demise</p>
-
-            <div className="demise__synopsis-body">
-              {synopsis.map((stanza, i) => (
-                <p
-                  key={i}
-                  className={`demise__stanza${i === 0 ? ' demise__stanza--open' : ''}`}
-                >
-                  {stanza.map((line) => (
-                    <span key={line} className="demise__line">
-                      {line}
-                    </span>
-                  ))}
-                </p>
-              ))}
-            </div>
+          <div className="demise__synopsis-body">
+            {synopsis.map((stanza, i) => (
+              <p
+                key={i}
+                className={`demise__stanza${i === 0 ? ' demise__stanza--open' : ''}`}
+              >
+                {stanza.map((line) => (
+                  <span key={line} className="demise__line">
+                    {line}
+                  </span>
+                ))}
+              </p>
+            ))}
           </div>
-
-          <img
-            className="demise__synopsis-side demise__synopsis-side--reaper"
-            src="/images/synopsis-side-reaper.png"
-            alt=""
-            width={1086}
-            height={1448}
-            decoding="async"
-            aria-hidden
-          />
         </motion.div>
       </motion.section>
 

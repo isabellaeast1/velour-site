@@ -38,8 +38,8 @@ export function Series({ onEnterDemise }: SeriesProps) {
         </p>
       </div>
 
-      <div className="series__feature">
-        <motion.figure className="cover" {...fadeUp}>
+      <div className="book-feature series__feature">
+        <motion.figure className="cover book-feature__cover" {...fadeUp}>
           <button
             type="button"
             className="cover__link"
@@ -57,24 +57,26 @@ export function Series({ onEnterDemise }: SeriesProps) {
         </motion.figure>
 
         <motion.div
-          className="series__copy"
+          className="book-feature__copy"
           {...fadeUp}
           transition={{ ...fadeUp.transition, delay: 0.12 }}
         >
-          <p className="series__book-label">Available · Ebook</p>
-          <h3 className="series__book-title">Demise</h3>
-          <p className="series__meta">By Elena · The Demise series</p>
-          <p className="lede">
+          <p className="book-feature__label">Available · Ebook</p>
+          <h3 className="book-feature__title">Demise</h3>
+          <p className="book-feature__meta">By Elena · The Demise series</p>
+          <p className="book-feature__blurb">
             Gothic hourglass, antique gold, and the long fall of sand. Open the
             book to enter The Riven — characters, lexicon, atlas, and the
             account that begins it all.
           </p>
-          <div className="series__actions">
-            <button type="button" className="hero__cta" onClick={onEnterDemise}>
-              <span className="hero__cta-dot" aria-hidden />
-              Enter The Riven
-            </button>
-          </div>
+          <button
+            type="button"
+            className="hero__cta book-feature__cta"
+            onClick={onEnterDemise}
+          >
+            <span className="hero__cta-dot" aria-hidden />
+            Enter The Riven
+          </button>
         </motion.div>
       </div>
 
