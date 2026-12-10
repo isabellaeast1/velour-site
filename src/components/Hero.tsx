@@ -8,10 +8,10 @@ export function Hero() {
       <div className="hero__atmosphere" aria-hidden>
         <img
           className="hero__atmosphere-img"
-          src={coverSrc}
+          src="/images/velour-hero-atmosphere.png"
           alt=""
-          width={1153}
-          height={1364}
+          width={2560}
+          height={1440}
           decoding="async"
         />
       </div>
