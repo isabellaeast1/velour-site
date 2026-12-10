@@ -490,14 +490,6 @@
   max-width: 40rem;
 }
 
-.about__name {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .about__body {
   display: flex;
   flex-direction: column;

@@ -14,7 +14,6 @@ export function About() {
         <h2 className="section-title" id="about-title">
           About Elena
         </h2>
-        <p className="about__name">Elena</p>
         <div className="about__body">
           <p>
             Elena writes under the Velour imprint — dark literary fiction
