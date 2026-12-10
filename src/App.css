@@ -220,19 +220,19 @@
   position: absolute;
   inset: 0;
   background:
-    /* Soft bed behind the sharp center poster — leave sides open */
+    /* Soft bed behind the sharp center poster — leave side florals open */
     radial-gradient(
-      ellipse 38% 52% at 50% 40%,
-      rgba(5, 5, 5, 0.55) 0%,
-      rgba(5, 5, 5, 0.22) 55%,
-      transparent 78%
+      ellipse 34% 48% at 50% 40%,
+      rgba(5, 5, 5, 0.38) 0%,
+      rgba(5, 5, 5, 0.12) 58%,
+      transparent 80%
     ),
     linear-gradient(
       180deg,
-      rgba(5, 5, 5, 0.45) 0%,
-      transparent 16%,
-      transparent 78%,
-      rgba(5, 5, 5, 0.78) 100%
+      rgba(5, 5, 5, 0.35) 0%,
+      transparent 14%,
+      transparent 80%,
+      rgba(5, 5, 5, 0.72) 100%
     );
 }
 
