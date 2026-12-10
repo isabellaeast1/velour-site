@@ -195,8 +195,8 @@ export function Demise({ onNavigateHome }: DemiseProps) {
           className="demise__intro-bg"
           src="/images/demise-moonflower-bg.png"
           alt=""
-          width={1951}
-          height={806}
+          width={2400}
+          height={1400}
           decoding="async"
           aria-hidden
         />
