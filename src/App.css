@@ -992,8 +992,18 @@
   object-position: center;
   pointer-events: none;
   user-select: none;
-  /* Soft blend into moonflower dark ground */
-  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.45));
+  /* Soft blend into moonflower dark ground — no hard panel edges */
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.35));
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 78% at 50% 48%,
+    #000 42%,
+    transparent 88%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 78% at 50% 48%,
+    #000 42%,
+    transparent 88%
+  );
 }
 
 .demise__synopsis-side--crow {
