@@ -7,7 +7,7 @@ export function Shop() {
         <div>
           <p className="eyebrow">Shop</p>
           <h2 className="section-title" id="shop-title">
-            Book I
+            Coming soon
           </h2>
         </div>
 
@@ -27,7 +27,7 @@ export function Shop() {
           />
           <h3 className="shop__product">Demise</h3>
           <p className="shop__detail">
-            Ebook · Book I of the Demise series. Checkout is not open yet —
+            Ebook · first title on the Velour shelf. Checkout is not open yet —
             sales will launch here when the file is ready.
           </p>
           <p className="shop__price">Price TBA</p>

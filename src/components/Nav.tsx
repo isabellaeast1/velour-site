@@ -1,18 +1,13 @@
-import { useEffect, useState, type MouseEvent } from 'react'
-
-type NavProps = {
-  onEnterDemise?: () => void
-}
+import { useEffect, useState } from 'react'
 
 const links = [
   { href: '#top', label: 'Home' },
-  { href: '#series', label: 'Series' },
-  { href: '/demise', label: 'Demise', demise: true },
+  { href: '#series', label: 'Books' },
   { href: '#shop', label: 'Shop' },
   { href: '#about', label: 'About' },
 ]
 
-export function Nav({ onEnterDemise }: NavProps) {
+export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -32,12 +27,6 @@ export function Nav({ onEnterDemise }: NavProps) {
 
   const close = () => setOpen(false)
 
-  const handleDemise = (e: MouseEvent) => {
-    e.preventDefault()
-    close()
-    onEnterDemise?.()
-  }
-
   return (
     <>
       <header className={`nav${scrolled ? ' is-scrolled' : ''}`}>
@@ -51,21 +40,11 @@ export function Nav({ onEnterDemise }: NavProps) {
             <ul className="nav__links">
               {links.map((link) => (
                 <li key={link.href}>
-                  {link.demise ? (
-                    <a href="/demise" onClick={handleDemise}>
-                      {link.label}
-                    </a>
-                  ) : (
-                    <a href={link.href}>{link.label}</a>
-                  )}
+                  <a href={link.href}>{link.label}</a>
                 </li>
               ))}
             </ul>
           </nav>
-
-          <a className="nav__cta" href="#shop">
-            Coming soon
-          </a>
 
           <button
             type="button"
@@ -89,22 +68,11 @@ export function Nav({ onEnterDemise }: NavProps) {
         <ul className="nav__drawer-links">
           {links.map((link) => (
             <li key={link.href}>
-              {link.demise ? (
-                <a href="/demise" onClick={handleDemise}>
-                  {link.label}
-                </a>
-              ) : (
-                <a href={link.href} onClick={close}>
-                  {link.label}
-                </a>
-              )}
+              <a href={link.href} onClick={close}>
+                {link.label}
+              </a>
             </li>
           ))}
-          <li>
-            <a href="#shop" onClick={close}>
-              Coming soon
-            </a>
-          </li>
         </ul>
       </div>
     </>

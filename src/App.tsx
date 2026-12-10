@@ -73,7 +73,7 @@ export default function App() {
 
   return (
     <div className="site">
-      <Nav onEnterDemise={goDemise} />
+      <Nav />
       <main>
         <Hero />
         <Series onEnterDemise={goDemise} />
