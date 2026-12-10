@@ -186,6 +186,8 @@
 
 .hero {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -194,7 +196,58 @@
   padding: calc(var(--nav-h) + 0.5rem) 1rem 1.5rem;
 }
 
+/* Floral mist bleed into the side gutters from the same cover */
+.hero__atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__atmosphere-img {
+  position: absolute;
+  inset: -8% -4%;
+  width: 108%;
+  height: 116%;
+  object-fit: cover;
+  object-position: center 38%;
+  /* Soft atmospheric sides — not a washed duplicate of the hero */
+  filter: blur(22px) saturate(1.2) brightness(0.92);
+  transform: scale(1.08);
+  opacity: 0.9;
+}
+
+.hero__atmosphere::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 46% 58% at 50% 40%,
+      rgba(5, 5, 5, 0.78) 0%,
+      rgba(5, 5, 5, 0.42) 48%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 5, 5, 0.55) 0%,
+      transparent 18%,
+      transparent 72%,
+      rgba(5, 5, 5, 0.82) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(5, 5, 5, 0.12) 0%,
+      transparent 18%,
+      transparent 82%,
+      rgba(5, 5, 5, 0.12) 100%
+    );
+}
+
 .hero__stage {
+  position: relative;
+  z-index: 1;
   flex: 1 1 auto;
   width: 100%;
   display: grid;

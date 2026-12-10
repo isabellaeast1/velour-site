@@ -1,12 +1,25 @@
 import { motion } from 'framer-motion'
 
+const coverSrc = '/images/velour-homepage-cover.png'
+
 export function Hero() {
   return (
     <section className="hero" id="top" aria-label="Velour by Elena">
+      <div className="hero__atmosphere" aria-hidden>
+        <img
+          className="hero__atmosphere-img"
+          src={coverSrc}
+          alt=""
+          width={1153}
+          height={1364}
+          decoding="async"
+        />
+      </div>
+
       <div className="hero__stage">
         <motion.img
           className="hero__cover"
-          src="/images/velour-homepage-cover.png"
+          src={coverSrc}
           alt="Velour — a clawed hand reaches for a glowing orb among dark flowers"
           width={1153}
           height={1364}
