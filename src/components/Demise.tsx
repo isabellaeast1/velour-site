@@ -229,35 +229,35 @@ export function Demise({ onNavigateHome }: DemiseProps) {
             </a>
           </motion.div>
         </div>
+      </motion.section>
 
-        <motion.div
-          className="demise__synopsis"
-          aria-labelledby="synopsis-title"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <p className="eyebrow">Book I · Synopsis</p>
-          <h2 className="demise__synopsis-title" id="synopsis-title">
-            My Moonflower
-          </h2>
-          <p className="demise__synopsis-credit">The account of Demise</p>
+      <motion.section
+        className="demise__synopsis"
+        aria-labelledby="synopsis-title"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <p className="eyebrow">Book I · Synopsis</p>
+        <h2 className="demise__synopsis-title" id="synopsis-title">
+          My Moonflower
+        </h2>
+        <p className="demise__synopsis-credit">The account of Demise</p>
 
-          <div className="demise__synopsis-body">
-            {synopsis.map((stanza, i) => (
-              <p
-                key={i}
-                className={`demise__stanza${i === 0 ? ' demise__stanza--open' : ''}`}
-              >
-                {stanza.map((line) => (
-                  <span key={line} className="demise__line">
-                    {line}
-                  </span>
-                ))}
-              </p>
-            ))}
-          </div>
-        </motion.div>
+        <div className="demise__synopsis-body">
+          {synopsis.map((stanza, i) => (
+            <p
+              key={i}
+              className={`demise__stanza${i === 0 ? ' demise__stanza--open' : ''}`}
+            >
+              {stanza.map((line) => (
+                <span key={line} className="demise__line">
+                  {line}
+                </span>
+              ))}
+            </p>
+          ))}
+        </div>
       </motion.section>
 
       <div className="demise__frame">
