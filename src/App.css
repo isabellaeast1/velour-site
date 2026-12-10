@@ -573,6 +573,17 @@
   line-height: 0;
 }
 
+.demise__intro-visual::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(2.5rem, 8vw, 4.5rem);
+  background: linear-gradient(180deg, transparent, #050303);
+  pointer-events: none;
+}
+
 .demise__intro-art {
   display: block;
   width: 100%;
