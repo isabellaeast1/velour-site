@@ -44,7 +44,7 @@ export function Series({ onEnterDemise }: SeriesProps) {
             type="button"
             className="cover__link"
             onClick={onEnterDemise}
-            aria-label="Open Demise — The Riven"
+            aria-label="Buy Demise — open book page"
           >
             <img
               className="cover__image"
@@ -75,7 +75,7 @@ export function Series({ onEnterDemise }: SeriesProps) {
             onClick={onEnterDemise}
           >
             <span className="hero__cta-dot" aria-hidden />
-            Enter The Riven
+            Buy now
           </button>
         </motion.div>
       </div>

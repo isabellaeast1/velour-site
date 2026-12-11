@@ -616,8 +616,14 @@
   align-items: center;
   justify-content: center;
   padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
-  background: transparent;
+  /* Exact flower vignette from Isabella's blueprint — intro only */
+  background-color: #0e0906;
+  background-image: url('/images/demise-intro-flowers.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
   box-sizing: border-box;
+  isolation: isolate;
 }
 
 .demise__intro .book-feature {
