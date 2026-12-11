@@ -650,12 +650,14 @@
 }
 
 .demise__frame {
-  width: min(920px, 100%);
+  /* Full-bleed so side gutters stay inside the floral cathedral scene */
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
-  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+  padding-inline: 0;
+  margin-top: clamp(1.25rem, 3.5vw, 2.5rem);
+  background: #050302;
 }
 
 @media (max-width: 859px) {
@@ -668,19 +670,22 @@
 
 .demise__canvas {
   position: relative;
-  width: min(860px, 100%);
-  aspect-ratio: 1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   isolation: isolate;
   scroll-margin-top: 1.25rem;
+  overflow: hidden;
+  background: #050302;
 }
 
 .demise__poster {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
   display: block;
-  border-radius: 2px;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  border-radius: 0;
+  box-shadow: none;
   animation: demise-breathe 7.5s ease-in-out infinite;
 }
 
@@ -703,36 +708,43 @@
   padding: 0;
 }
 
+/* Left rail: DEMISE wordmark → home */
 .demise__hit--brand {
-  top: 2.5%;
-  left: 3%;
-  width: 22%;
-  height: 10%;
+  top: 6%;
+  left: 1.5%;
+  width: 14%;
+  height: 14%;
 }
 
-.demise__hit-nav {
+/* Left rail: BOOK I–X stack */
+.demise__series-rail {
   position: absolute;
   z-index: 6;
-  inset: 3% 3% auto auto;
-  width: 42%;
-  height: 6%;
+  top: 24%;
+  left: 2.5%;
+  width: 11%;
+  height: 52%;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.15rem;
+  grid-template-rows: repeat(10, 1fr);
+  gap: 0;
 }
 
-.demise__hit-nav .demise__hit {
+.demise__hit--book {
   position: relative;
   inset: auto;
   width: 100%;
   height: 100%;
 }
 
+.demise__hit--book.is-soon {
+  pointer-events: none;
+}
+
 .demise__hotspot {
   position: absolute;
   z-index: 6;
-  width: 30%;
-  height: 12%;
+  width: 18%;
+  height: 14%;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -756,25 +768,62 @@
   background: transparent;
 }
 
+/* Positions match the floral cathedral mock around the gold ring */
 .demise__hotspot--tl {
-  top: 10%;
-  left: 4%;
+  top: 14%;
+  left: 22%;
 }
 
 .demise__hotspot--tr {
-  top: 9%;
-  right: 3%;
-  width: 32%;
+  top: 14%;
+  right: 6%;
+  width: 17%;
 }
 
 .demise__hotspot--bl {
-  bottom: 9%;
-  left: 4%;
+  bottom: 18%;
+  left: 22%;
 }
 
 .demise__hotspot--br {
-  bottom: 9%;
-  right: 3.5%;
+  bottom: 18%;
+  right: 6%;
+  width: 17%;
+}
+
+@media (max-width: 720px) {
+  .demise__canvas {
+    /* Keep the full scene readable on narrow screens */
+    aspect-ratio: 16 / 10;
+    min-height: 16rem;
+  }
+
+  .demise__hotspot {
+    width: 22%;
+    height: 16%;
+  }
+
+  .demise__hotspot--tl {
+    top: 12%;
+    left: 20%;
+  }
+
+  .demise__hotspot--tr {
+    top: 12%;
+    right: 3%;
+    width: 22%;
+  }
+
+  .demise__hotspot--bl {
+    bottom: 16%;
+    left: 20%;
+  }
+
+  .demise__hotspot--br {
+    bottom: 16%;
+    right: 3%;
+    width: 22%;
+  }
 }
 
 .demise__panel {

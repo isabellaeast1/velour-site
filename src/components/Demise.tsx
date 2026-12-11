@@ -38,7 +38,7 @@ const sections = [
     id: 'characters',
     num: '01',
     title: 'Characters',
-    blurb: 'The faces behind the story.',
+    blurb: 'The people who shape the story.',
     inert: false,
     position: 'tl',
   },
@@ -46,7 +46,7 @@ const sections = [
     id: 'atelier',
     num: '02',
     title: 'Atelier',
-    blurb: 'Paper-from-scratch artwork.',
+    blurb: 'Artwork and world lore.',
     inert: true,
     position: 'tr',
   },
@@ -62,10 +62,23 @@ const sections = [
     id: 'atlas',
     num: '04',
     title: 'Atlas',
-    blurb: 'The world beyond the pages.',
+    blurb: 'The lands beyond the pages.',
     inert: false,
     position: 'br',
   },
+] as const
+
+const seriesBooks = [
+  { id: 'i', label: 'Book I', current: true },
+  { id: 'ii', label: 'Book II', current: false },
+  { id: 'iii', label: 'Book III', current: false },
+  { id: 'iv', label: 'Book IV', current: false },
+  { id: 'v', label: 'Book V', current: false },
+  { id: 'vi', label: 'Book VI', current: false },
+  { id: 'vii', label: 'Book VII', current: false },
+  { id: 'viii', label: 'Book VIII', current: false },
+  { id: 'ix', label: 'Book IX', current: false },
+  { id: 'x', label: 'Book X', current: false },
 ] as const
 
 type SectionId = (typeof sections)[number]['id']
@@ -270,10 +283,10 @@ export function Demise({ onNavigateHome }: DemiseProps) {
         >
           <img
             className="demise__poster"
-            src="/images/demise-riven.png"
-            alt="The Riven — gothic stained-glass portal with dual portraits in a gold ring. Between the pulse of life and the stillness of death."
-            width={1254}
-            height={1254}
+            src="/images/demise-riven-full.jpg"
+            alt="The Riven — stained-glass portal framed by morning-glory vines in a gothic cathedral. Between the living and the dead, where time runs slower."
+            width={2048}
+            height={1152}
           />
 
           <h2 className="sr-only">The Riven</h2>
@@ -281,47 +294,34 @@ export function Demise({ onNavigateHome }: DemiseProps) {
           <a
             className="demise__hit demise__hit--brand"
             href="/"
-            aria-label="Back to Velour home"
+            aria-label="Demise — back to Velour home"
             onClick={(e) => {
               e.preventDefault()
               onNavigateHome?.()
             }}
           />
 
-          <nav className="demise__hit-nav" aria-label="Demise">
-            <a
-              href="/"
-              className="demise__hit demise__hit--home"
-              onClick={(e) => {
-                e.preventDefault()
-                onNavigateHome?.()
-              }}
-            >
-              <span className="sr-only">Home</span>
-            </a>
-            <a
-              href="/#series"
-              className="demise__hit demise__hit--books"
-              onClick={(e) => {
-                e.preventDefault()
-                onNavigateHome?.('series')
-              }}
-            >
-              <span className="sr-only">Books</span>
-            </a>
-            <span className="demise__hit demise__hit--demise" aria-current="page">
-              <span className="sr-only">Demise</span>
-            </span>
-            <a
-              href="/#about"
-              className="demise__hit demise__hit--journal"
-              onClick={(e) => {
-                e.preventDefault()
-                onNavigateHome?.('about')
-              }}
-            >
-              <span className="sr-only">Journal</span>
-            </a>
+          <nav className="demise__series-rail" aria-label="The Demise series">
+            {seriesBooks.map((book) =>
+              book.current ? (
+                <span
+                  key={book.id}
+                  className="demise__hit demise__hit--book is-current"
+                  aria-current="page"
+                >
+                  <span className="sr-only">{book.label}</span>
+                </span>
+              ) : (
+                <span
+                  key={book.id}
+                  className="demise__hit demise__hit--book is-soon"
+                  aria-disabled="true"
+                  title="Coming soon"
+                >
+                  <span className="sr-only">{book.label} — coming soon</span>
+                </span>
+              ),
+            )}
           </nav>
 
           {sections.map((section) => {
