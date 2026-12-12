@@ -323,7 +323,8 @@
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2.5rem);
+  /* Tighter frame so flowers sit close to cover/copy — less empty black */
+  padding: clamp(1.75rem, 4.5vw, 3rem) clamp(0.75rem, 3vw, 1.75rem);
   box-sizing: border-box;
 }
 
@@ -631,7 +632,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
+  padding: clamp(1.75rem, 5vw, 3.25rem) clamp(1rem, 4vw, 2.25rem);
   /* Same white/ivory moonflower treatment as homepage book feature */
   background-color: #100b08;
   background-image: url('/images/book-feature-moonflowers.png');
@@ -821,9 +822,14 @@
 
 .demise__hotspot:not(.is-inert):hover,
 .demise__hotspot.is-active {
-  outline: 1px solid rgba(184, 149, 94, 0.28);
+  outline: 1px solid rgba(184, 149, 94, 0.45);
   outline-offset: 2px;
   background: transparent;
+}
+
+.demise__hotspot--br:not(.is-inert):hover,
+.demise__hotspot--br.is-active {
+  background: rgba(184, 149, 94, 0.12);
 }
 
 /* Positions match the floral cathedral mock around the gold ring */
@@ -844,11 +850,12 @@
 }
 
 .demise__hotspot--br {
-  /* Atlas: larger hit so the whole 04 circle + label is one target */
-  bottom: 14%;
-  right: 4%;
-  width: 22%;
-  height: 18%;
+  /* Atlas: ONLY the small numbered 04 circle — not title/subtitle/art */
+  bottom: 27.5%;
+  right: 10.2%;
+  width: 3.6%;
+  height: 6.4%;
+  border-radius: 50%;
 }
 
 @media (max-width: 720px) {
@@ -874,9 +881,11 @@
   }
 
   .demise__hotspot--br {
-    bottom: 16%;
-    right: 3%;
-    width: 22%;
+    bottom: 26%;
+    right: 8.5%;
+    width: 5.5%;
+    height: 8%;
+    border-radius: 50%;
   }
 }
 

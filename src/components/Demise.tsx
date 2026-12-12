@@ -211,7 +211,7 @@ export function Demise({ onNavigateHome, onNavigateAtlas }: DemiseProps) {
             src="/images/demise-riven-full.jpg"
             alt="The Riven — stained-glass portal framed by morning-glory vines in a gothic cathedral. Between the living and the dead, where time runs slower."
             width={2048}
-            height={1240}
+            height={1152}
           />
 
           <h2 className="sr-only">The Riven</h2>
