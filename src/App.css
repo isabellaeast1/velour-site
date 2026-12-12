@@ -2079,8 +2079,10 @@
 }
 
 /*
- * Sarah layered animation — intro art stays byte-identical.
- * Overlays are cut from existing pixels; painting underlay is static.
+ * Sarah layered animation
+ * - Artwork: website poster (+ under-cloth canvas fill). Never from the video.
+ * - Video: movement / timing reference only.
+ * - Intro art (sarah-briar.jpg) stays byte-identical.
  */
 .char-poster__painting,
 .char-poster__cloth,
@@ -2145,7 +2147,11 @@
   }
 }
 
-/* Cloth: up + slightly right, ~3s, scaleY bunching (video-matched) */
+/*
+ * Cloth motion from video reference only:
+ * pull up + slightly right, ~3s, vertical bunching, then off top-right.
+ * Fabric pixels are the website poster cutout — not video frames.
+ */
 .char-poster__cloth {
   z-index: 3;
   margin: 0;
@@ -2157,12 +2163,12 @@
   -webkit-appearance: none;
   pointer-events: auto;
   overflow: visible;
-  transform-origin: 50% 0%;
+  transform-origin: top center;
   transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
   opacity: 1;
   transition:
-    transform 3s cubic-bezier(0.4, 0.05, 0.35, 1),
-    opacity 2.2s ease 0.65s;
+    transform 3s cubic-bezier(0.45, 0.05, 0.3, 1),
+    opacity 1.8s ease 1.1s;
 }
 
 .char-poster__cloth:focus-visible {
@@ -2175,28 +2181,33 @@
 }
 
 .char-poster__cloth.is-revealed {
-  transform: translate3d(8%, -118%, 0) scale(0.88, 0.22) rotate(6deg);
+  /* ~ clears canvas mid-way; finishes bunched off top-right */
+  transform: translate3d(6%, -112%, 0) scale(0.9, 0.2) rotate(5deg);
   opacity: 0;
   pointer-events: none;
   cursor: default;
 }
 
 .char-poster__cloth.is-revealed img {
-  animation: char-cloth-bunch 3s cubic-bezier(0.4, 0.05, 0.35, 1) forwards;
+  animation: char-cloth-bunch 3s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
 }
 
 @keyframes char-cloth-bunch {
   0% {
-    transform: translateY(0) scaleY(1);
+    transform: translate(0, 0) scaleY(1);
+  }
+  30% {
+    transform: translate(1%, -8%) scaleY(0.85);
   }
   60% {
-    transform: translateY(-4%) scaleY(0.55);
+    transform: translate(2%, -4%) scaleY(0.5);
   }
   100% {
-    transform: translateY(0) scaleY(0.28);
+    transform: translate(3%, 0) scaleY(0.22);
   }
 }
 
+/* Candle: continuous subtle flicker — flame cutout from website poster only */
 .char-poster__candle {
   z-index: 4;
   overflow: visible;
@@ -2205,16 +2216,16 @@
 .char-poster__candle-flame {
   transform-origin: 50% 85%;
   mix-blend-mode: screen;
-  animation: char-candle-flicker 0.42s ease-in-out infinite alternate;
+  animation: char-candle-flicker 0.38s ease-in-out infinite alternate;
 }
 
 @keyframes char-candle-flicker {
   0% {
-    transform: translateX(-2%) scale(0.97, 0.95);
-    opacity: 0.78;
+    transform: translateX(-2%) scale(0.96, 0.94);
+    opacity: 0.76;
   }
   100% {
-    transform: translateX(2%) scale(1.03, 1.05);
+    transform: translateX(2%) scale(1.04, 1.06);
     opacity: 1;
   }
 }
