@@ -236,10 +236,23 @@ export function Demise({ onNavigateHome }: DemiseProps) {
               the book to enter The Riven — characters, lexicon, atlas, and the
               account that begins it all.
             </p>
-            <a className="hero__cta book-feature__cta" href="#riven">
-              <span className="hero__cta-dot" aria-hidden />
-              Enter The Riven
-            </a>
+            <div className="book-feature__cta-row">
+              <a className="hero__cta book-feature__cta" href="#riven">
+                <span className="hero__cta-dot" aria-hidden />
+                Enter The Riven
+              </a>
+              <span
+                className="hero__cta book-feature__cta book-feature__cta--soon"
+                aria-disabled="true"
+                role="link"
+              >
+                <span className="hero__cta-dot" aria-hidden />
+                <span className="book-feature__cta-stack">
+                  <span>Check out</span>
+                  <span className="book-feature__cta-soon">Coming soon</span>
+                </span>
+              </span>
+            </div>
           </motion.div>
         </div>
       </motion.section>
