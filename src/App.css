@@ -315,7 +315,23 @@
   gap: 1rem;
 }
 
-/* Shared Demise card: cover left + copy right on site moonflower ground */
+/* Demise book feature stage — Isabella's exact floral plate (homepage) */
+.book-feature-stage {
+  width: 100%;
+  background-color: #120f0a;
+  background-image: url('/images/book-feature-moonflowers.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
+  box-sizing: border-box;
+}
+
+.book-feature-stage .book-feature {
+  padding: 0;
+}
+
+/* Shared Demise card: cover left + copy right */
 .book-feature {
   width: min(920px, var(--content));
   margin-inline: auto;
@@ -617,9 +633,9 @@
   align-items: center;
   justify-content: center;
   padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
-  /* Restored: last known-good Demise flower plate (pre floral-only wipe) */
-  background-color: #0e0906;
-  background-image: url('/images/demise-intro-flowers.png');
+  /* Exact supplied floral plate — same file as homepage book feature */
+  background-color: #120f0a;
+  background-image: url('/images/book-feature-moonflowers.jpg');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
