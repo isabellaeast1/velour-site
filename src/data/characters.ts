@@ -125,4 +125,21 @@ export const characters: CharacterEntry[] = [
     traits: ['Tenacious', 'Observant', 'Disciplined'],
     sections: characterSections,
   },
+  {
+    id: 'chanel-holland',
+    name: 'Chanel Holland',
+    num: '06',
+    introArtSrc: '/images/characters/chanel-holland.jpg',
+    introArtAlt:
+      'Chanel Holland — messy pink hair, freckles, gold hoops and cameo necklace, a lace-trimmed bustier under a brown leather jacket, looking back over her shoulder beside pink camellias and a golden fracture revealing shopping bags, perfume, and a notebook.',
+    quote:
+      'Kindness costs nothing, but it can change everything.',
+    quoteLines: [
+      'Kindness costs nothing,',
+      'but it can change',
+      'everything.',
+    ],
+    traits: ['Kindhearted', 'Artistic', 'Thoughtful'],
+    sections: characterSections,
+  },
 ]
