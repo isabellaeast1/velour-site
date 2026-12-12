@@ -10,18 +10,33 @@ export type CharacterSection = {
   body?: string
 }
 
-/** Interactive easel cloth reveal — percentages relative to intro art box */
-export type CharacterEaselReveal = {
-  /** Exact covered easel crop matching the intro art region */
-  coveredSrc: string
-  /** Fully uncovered painting reference */
-  revealedSrc: string
-  revealedAlt: string
-  /** Hotspot box as % of the poster art */
+/** Percentage box relative to the intro art frame */
+export type CharacterArtBox = {
   left: number
   top: number
   width: number
   height: number
+}
+
+/**
+ * Interactive easel cloth reveal — painting stays a static layer;
+ * only the extracted cloth overlay moves (plus optional ambient layers).
+ */
+export type CharacterEaselReveal = {
+  /** Hotspot / cloth+painting stack box as % of the poster art */
+  left: number
+  top: number
+  width: number
+  height: number
+  /** Static uncovered painting (never animated / never regenerated) */
+  paintingSrc: string
+  paintingAlt: string
+  /** Cloth-only RGBA cut from the original artwork */
+  clothSrc: string
+  /** Optional candle-flame cutout from the original art */
+  candleFlame?: CharacterArtBox & { src: string }
+  /** Optional hair-curl cutout from the original art (subtle sway) */
+  hair?: CharacterArtBox & { src: string }
 }
 
 export type CharacterEntry = {
@@ -89,14 +104,28 @@ export const characters: CharacterEntry[] = [
     traits: ['Vivacious', 'Artistic', 'Unyielding'],
     sections: characterSections,
     easelReveal: {
-      coveredSrc: '/images/characters/sarah-briar-easel-covered.jpg',
-      revealedSrc: '/images/characters/sarah-briar-painting-revealed.png',
-      revealedAlt:
-        'Charcoal sketch on Sarah’s easel — a gaunt grinning face with hollow eyes, fully uncovered.',
       left: 81.3906,
       top: 27.1484,
       width: 18.3027,
       height: 42.1875,
+      paintingSrc: '/images/characters/sarah-briar-painting-static.png',
+      paintingAlt:
+        'Charcoal sketch on Sarah’s easel — a gaunt grinning face with hollow eyes, fully uncovered.',
+      clothSrc: '/images/characters/sarah-briar-cloth.png',
+      candleFlame: {
+        src: '/images/characters/sarah-briar-candle-flame.png',
+        left: 94.683,
+        top: 62.0117,
+        width: 2.863,
+        height: 3.6133,
+      },
+      hair: {
+        src: '/images/characters/sarah-briar-hair.png',
+        left: 54.908,
+        top: 13.9648,
+        width: 21.0634,
+        height: 37.9883,
+      },
     },
   },
 ]
