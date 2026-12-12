@@ -1,14 +1,19 @@
 import { useCallback, useEffect, useState } from 'react'
 import './App.css'
 import { About } from './components/About'
+import { Atlas } from './components/Atlas'
 import { Demise } from './components/Demise'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
 import { Series } from './components/Series'
 
-function readRoute(): 'home' | 'demise' {
+type Route = 'home' | 'demise' | 'atlas' | 'elysia'
+
+function readRoute(): Route {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (path === '/atlas/elysia' || path === '/demise/atlas/elysia') return 'elysia'
+  if (path === '/atlas' || path === '/demise/atlas') return 'atlas'
   if (path === '/demise' || path === '/portal') return 'demise'
   if (window.location.hash === '#portal' || window.location.hash === '#demise') {
     return 'demise'
@@ -22,7 +27,7 @@ function navigate(to: string) {
 }
 
 export default function App() {
-  const [route, setRoute] = useState<'home' | 'demise'>(() => readRoute())
+  const [route, setRoute] = useState<Route>(() => readRoute())
 
   useEffect(() => {
     const sync = () => setRoute(readRoute())
@@ -42,6 +47,10 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    if (route === 'atlas') {
+      // Realms view restores its own scroll via sessionStorage
+      return
+    }
     if (route !== 'home') {
       window.scrollTo(0, 0)
       return
@@ -66,8 +75,29 @@ export default function App() {
     setRoute('home')
   }, [])
 
+  const goAtlas = useCallback(() => {
+    navigate('/atlas')
+    setRoute('atlas')
+  }, [])
+
+  const goElysia = useCallback(() => {
+    navigate('/atlas/elysia')
+    setRoute('elysia')
+  }, [])
+
+  if (route === 'atlas' || route === 'elysia') {
+    return (
+      <Atlas
+        view={route === 'elysia' ? 'elysia' : 'realms'}
+        onOpenElysia={goElysia}
+        onReturnToAtlas={goAtlas}
+        onBackToRiven={goDemise}
+      />
+    )
+  }
+
   if (route === 'demise') {
-    return <Demise onNavigateHome={goHome} />
+    return <Demise onNavigateHome={goHome} onNavigateAtlas={goAtlas} />
   }
 
   return (

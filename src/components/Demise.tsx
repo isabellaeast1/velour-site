@@ -1,5 +1,5 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { useEffect, useId, useState } from 'react'
+import { motion } from 'framer-motion'
+import { useEffect } from 'react'
 
 const synopsis = [
   [
@@ -33,154 +33,66 @@ const synopsis = [
   ],
 ]
 
-const sections = [
+const rivenNodes = [
   {
     id: 'characters',
     num: '01',
     title: 'Characters',
-    blurb: 'The faces behind the story.',
-    inert: false,
+    blurb: 'The people who shape the story.',
     position: 'tl',
+    clickable: false,
   },
   {
     id: 'atelier',
     num: '02',
     title: 'Atelier',
-    blurb: 'Paper-from-scratch artwork.',
-    inert: true,
+    blurb: 'Artwork and world lore.',
     position: 'tr',
+    clickable: false,
   },
   {
     id: 'lexicon',
     num: '03',
     title: 'Lexicon',
     blurb: 'The language of another world.',
-    inert: false,
     position: 'bl',
+    clickable: false,
   },
   {
     id: 'atlas',
     num: '04',
     title: 'Atlas',
-    blurb: 'The world beyond the pages.',
-    inert: false,
+    blurb: 'The lands beyond the pages.',
     position: 'br',
+    clickable: true,
   },
 ] as const
 
-type SectionId = (typeof sections)[number]['id']
+const seriesBooks = [
+  { id: 'i', label: 'Book I', current: true },
+  { id: 'ii', label: 'Book II', current: false },
+  { id: 'iii', label: 'Book III', current: false },
+  { id: 'iv', label: 'Book IV', current: false },
+  { id: 'v', label: 'Book V', current: false },
+  { id: 'vi', label: 'Book VI', current: false },
+  { id: 'vii', label: 'Book VII', current: false },
+  { id: 'viii', label: 'Book VIII', current: false },
+  { id: 'ix', label: 'Book IX', current: false },
+  { id: 'x', label: 'Book X', current: false },
+] as const
 
 type DemiseProps = {
   onNavigateHome?: (hash?: string) => void
+  onNavigateAtlas?: () => void
 }
 
-function AtlasView({ onClose }: { onClose: () => void }) {
-  const titleId = useId()
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prev
-    }
-  }, [onClose])
-
-  return (
-    <motion.div
-      className="atlas"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={titleId}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.35 }}
-    >
-      <button
-        type="button"
-        className="atlas__backdrop"
-        aria-label="Close atlas"
-        onClick={onClose}
-      />
-
-      <motion.div
-        className="atlas__sheet"
-        initial={{ opacity: 0, y: 28, scale: 0.985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 18, scale: 0.99 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <header className="atlas__header">
-          <div>
-            <p className="atlas__eyebrow">04 · Atlas</p>
-            <h2 className="atlas__title" id={titleId}>
-              The world beyond the pages
-            </h2>
-          </div>
-          <button type="button" className="atlas__close" onClick={onClose}>
-            Close
-          </button>
-        </header>
-
-        <div className="atlas__stack">
-          <div className="atlas__slot atlas__slot--soon" aria-label="Akasha map coming soon">
-            <div className="atlas__slot-copy">
-              <h3 className="atlas__slot-name">Akasha</h3>
-              <p className="atlas__slot-status">Coming soon</p>
-            </div>
-          </div>
-
-          <figure className="atlas__slot atlas__slot--map">
-            <figcaption className="atlas__map-caption">
-              <span className="atlas__slot-name">Palomar</span>
-              <span className="atlas__map-sub">Elysia ✧ Earth</span>
-            </figcaption>
-            <div className="atlas__map-frame">
-              <img
-                className="atlas__map"
-                src="/images/palomar-map.png"
-                alt="Illustrated map of Palomar — Elysia, Earth. Coastal city with labeled districts, bridges, colleges, and gulf."
-              />
-            </div>
-          </figure>
-
-          <div className="atlas__slot atlas__slot--soon" aria-label="Tenebris map coming soon">
-            <div className="atlas__slot-copy">
-              <h3 className="atlas__slot-name">Tenebris</h3>
-              <p className="atlas__slot-status">Coming soon</p>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-export function Demise({ onNavigateHome }: DemiseProps) {
-  const [active, setActive] = useState<SectionId | null>(null)
-  const [atlasOpen, setAtlasOpen] = useState(false)
-  const current = sections.find((s) => s.id === active)
-
+export function Demise({ onNavigateHome, onNavigateAtlas }: DemiseProps) {
   useEffect(() => {
     document.title = 'The Riven · Demise · Velour by Elena'
     return () => {
       document.title = 'VELOUR — by Elena'
     }
   }, [])
-
-  const openSection = (id: SectionId) => {
-    if (id === 'atlas') {
-      setActive('atlas')
-      setAtlasOpen(true)
-      return
-    }
-    setActive((prev) => (prev === id ? null : id))
-  }
 
   return (
     <div className="demise moonflower-ground" id="demise">
@@ -223,10 +135,23 @@ export function Demise({ onNavigateHome }: DemiseProps) {
               the book to enter The Riven — characters, lexicon, atlas, and the
               account that begins it all.
             </p>
-            <a className="hero__cta book-feature__cta" href="#riven">
-              <span className="hero__cta-dot" aria-hidden />
-              Enter The Riven
-            </a>
+            <div className="book-feature__cta-row">
+              <a className="hero__cta book-feature__cta" href="#riven">
+                <span className="hero__cta-dot" aria-hidden />
+                Enter The Riven
+              </a>
+              <span
+                className="hero__cta book-feature__cta book-feature__cta--soon"
+                aria-disabled="true"
+                role="link"
+              >
+                <span className="hero__cta-dot" aria-hidden />
+                <span className="book-feature__cta-stack">
+                  <span>Check out</span>
+                  <span className="book-feature__cta-soon">Coming soon</span>
+                </span>
+              </span>
+            </div>
           </motion.div>
         </div>
       </motion.section>
@@ -270,113 +195,98 @@ export function Demise({ onNavigateHome }: DemiseProps) {
         >
           <img
             className="demise__poster"
-            src="/images/demise-riven.png"
-            alt="The Riven — gothic stained-glass portal with dual portraits in a gold ring. Between the pulse of life and the stillness of death."
-            width={1254}
-            height={1254}
+            src="/images/demise-riven-full.jpg"
+            alt="The Riven — stained-glass portal framed by morning-glory vines in a gothic cathedral. Between the living and the dead, where time runs slower."
+            width={1024}
+            height={576}
+            decoding="async"
+            fetchPriority="high"
           />
 
-          <h2 className="sr-only">The Riven</h2>
-
-          <a
-            className="demise__hit demise__hit--brand"
-            href="/"
-            aria-label="Back to Velour home"
-            onClick={(e) => {
-              e.preventDefault()
-              onNavigateHome?.()
-            }}
-          />
-
-          <nav className="demise__hit-nav" aria-label="Demise">
+          <div className="demise__ui">
             <a
+              className="demise__brand"
               href="/"
-              className="demise__hit demise__hit--home"
+              aria-label="Demise — back to Velour home"
               onClick={(e) => {
                 e.preventDefault()
                 onNavigateHome?.()
               }}
             >
-              <span className="sr-only">Home</span>
+              <span className="demise__brand-star" aria-hidden>
+                ✦
+              </span>
+              <span className="demise__brand-title">Demise</span>
+              <span className="demise__brand-sub">The Demise Series</span>
+              <span className="demise__brand-rule" aria-hidden />
             </a>
-            <a
-              href="/#series"
-              className="demise__hit demise__hit--books"
-              onClick={(e) => {
-                e.preventDefault()
-                onNavigateHome?.('series')
-              }}
-            >
-              <span className="sr-only">Books</span>
-            </a>
-            <span className="demise__hit demise__hit--demise" aria-current="page">
-              <span className="sr-only">Demise</span>
-            </span>
-            <a
-              href="/#about"
-              className="demise__hit demise__hit--journal"
-              onClick={(e) => {
-                e.preventDefault()
-                onNavigateHome?.('about')
-              }}
-            >
-              <span className="sr-only">Journal</span>
-            </a>
-          </nav>
 
-          {sections.map((section) => {
-            const isActive =
-              active === section.id || (section.id === 'atlas' && atlasOpen)
-            const className = `demise__hotspot demise__hotspot--${section.position}${
-              isActive ? ' is-active' : ''
-            }${section.inert ? ' is-inert' : ''}`
-
-            if (section.inert) {
-              return (
-                <div
-                  key={section.id}
-                  className={className}
-                  aria-disabled="true"
-                  aria-label="Atelier"
-                />
-              )
-            }
-
-            return (
-              <button
-                key={section.id}
-                type="button"
-                className={className}
-                aria-label={`${section.title}. ${section.blurb}`}
-                aria-pressed={section.id === 'atlas' ? atlasOpen : active === section.id}
-                onClick={() => openSection(section.id)}
-              >
-                <span className="sr-only">
-                  {section.title}. {section.blurb}
+            <nav className="demise__books" aria-label="The Demise series">
+              <span className="demise__books-rule" aria-hidden />
+              {seriesBooks.map((book) => (
+                <span
+                  key={book.id}
+                  className={`demise__book${book.current ? ' is-current' : ''}`}
+                  {...(book.current ? { 'aria-current': 'page' as const } : {})}
+                >
+                  {book.label}
                 </span>
-              </button>
-            )
-          })}
+              ))}
+              <span className="demise__books-foot" aria-hidden>
+                <span className="demise__books-rule" />
+                <span className="demise__books-star">✦</span>
+              </span>
+            </nav>
+
+            <div className="demise__portal">
+              <h2 className="demise__portal-title">The Riven</h2>
+              <p className="demise__portal-tag">
+                Between the living and the dead, where time runs slower.
+              </p>
+              <span className="demise__ornament" aria-hidden />
+            </div>
+
+            {rivenNodes.map((node) => {
+              const className = `demise__node demise__node--${node.position}${
+                node.clickable ? ' is-clickable' : ''
+              }`
+              const body = (
+                <>
+                  <span className="demise__node-num" aria-hidden>
+                    <span className="demise__node-arc" />
+                    <span className="demise__node-ring">{node.num}</span>
+                  </span>
+                  <span className="demise__node-title">{node.title}</span>
+                  <span className="demise__node-blurb">{node.blurb}</span>
+                  {(node.position === 'bl' || node.position === 'br') && (
+                    <span className="demise__ornament demise__ornament--node" aria-hidden />
+                  )}
+                </>
+              )
+
+              if (node.clickable) {
+                return (
+                  <button
+                    key={node.id}
+                    type="button"
+                    className={className}
+                    aria-label={`${node.title}. ${node.blurb}`}
+                    onClick={() => onNavigateAtlas?.()}
+                  >
+                    {body}
+                  </button>
+                )
+              }
+
+              return (
+                <div key={node.id} className={className} aria-hidden={false}>
+                  {body}
+                </div>
+              )
+            })}
+          </div>
         </motion.div>
-
-        {current && !current.inert && current.id !== 'atlas' ? (
-          <motion.div
-            key={current.id}
-            className="demise__panel"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <p className="demise__panel-num">{current.num}</p>
-            <h2 className="demise__panel-title">{current.title}</h2>
-            <p className="demise__panel-blurb">{current.blurb}</p>
-          </motion.div>
-        ) : null}
       </div>
-
-      <AnimatePresence>
-        {atlasOpen ? <AtlasView onClose={() => setAtlasOpen(false)} /> : null}
-      </AnimatePresence>
     </div>
   )
 }

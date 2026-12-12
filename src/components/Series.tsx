@@ -38,46 +38,48 @@ export function Series({ onEnterDemise }: SeriesProps) {
         </p>
       </div>
 
-      <div className="book-feature series__feature">
-        <motion.figure className="cover book-feature__cover" {...fadeUp}>
-          <button
-            type="button"
-            className="cover__link"
-            onClick={onEnterDemise}
-            aria-label="Buy Demise — open book page"
-          >
-            <img
-              className="cover__image"
-              src="/images/demise-cover.png"
-              alt="Demise Book I cover — an ornate bronze hourglass holding a face in falling sand above a dark voyage"
-              width={720}
-              height={1080}
-            />
-          </button>
-        </motion.figure>
+      <div className="book-feature-stage series__feature">
+        <div className="book-feature">
+          <motion.figure className="cover book-feature__cover" {...fadeUp}>
+            <button
+              type="button"
+              className="cover__link"
+              onClick={onEnterDemise}
+              aria-label="Buy Demise — open book page"
+            >
+              <img
+                className="cover__image"
+                src="/images/demise-cover.png"
+                alt="Demise Book I cover — an ornate bronze hourglass holding a face in falling sand above a dark voyage"
+                width={720}
+                height={1080}
+              />
+            </button>
+          </motion.figure>
 
-        <motion.div
-          className="book-feature__copy"
-          {...fadeUp}
-          transition={{ ...fadeUp.transition, delay: 0.12 }}
-        >
-          <p className="book-feature__label">Available · Ebook</p>
-          <h3 className="book-feature__title">Demise</h3>
-          <p className="book-feature__meta">By Elena · The Demise series</p>
-          <p className="book-feature__blurb">
-            Gothic hourglass, antique gold, and the long fall of sand. Open the
-            book to enter The Riven — characters, lexicon, atlas, and the
-            account that begins it all.
-          </p>
-          <button
-            type="button"
-            className="hero__cta book-feature__cta"
-            onClick={onEnterDemise}
+          <motion.div
+            className="book-feature__copy"
+            {...fadeUp}
+            transition={{ ...fadeUp.transition, delay: 0.12 }}
           >
-            <span className="hero__cta-dot" aria-hidden />
-            Buy now
-          </button>
-        </motion.div>
+            <p className="book-feature__label">Available · Ebook</p>
+            <h3 className="book-feature__title">Demise</h3>
+            <p className="book-feature__meta">By Elena · The Demise series</p>
+            <p className="book-feature__blurb">
+              Gothic hourglass, antique gold, and the long fall of sand. Open the
+              book to enter The Riven — characters, lexicon, atlas, and the
+              account that begins it all.
+            </p>
+            <button
+              type="button"
+              className="hero__cta book-feature__cta"
+              onClick={onEnterDemise}
+            >
+              <span className="hero__cta-dot" aria-hidden />
+              Buy now
+            </button>
+          </motion.div>
+        </div>
       </div>
 
       <div className="series__teases" aria-label="Coming soon books">

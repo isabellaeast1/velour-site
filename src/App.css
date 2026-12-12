@@ -315,7 +315,23 @@
   gap: 1rem;
 }
 
-/* Shared Demise card: cover left + copy right on moonflower ground */
+/* Demise book feature stage — Isabella's exact floral plate (homepage) */
+.book-feature-stage {
+  width: 100%;
+  background-color: #120f0a;
+  background-image: url('/images/book-feature-moonflowers.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
+  box-sizing: border-box;
+}
+
+.book-feature-stage .book-feature {
+  padding: 0;
+}
+
+/* Shared Demise card: cover left + copy right */
 .book-feature {
   width: min(920px, var(--content));
   margin-inline: auto;
@@ -604,7 +620,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0 0 clamp(2.5rem, 6vw, 4rem);
+  /* No bottom pad — was showing as a disconnected gap under Riven art */
+  padding: 0;
 }
 
 .demise__intro {
@@ -616,9 +633,9 @@
   align-items: center;
   justify-content: center;
   padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
-  /* Exact flower vignette from Isabella's blueprint — intro only */
-  background-color: #0e0906;
-  background-image: url('/images/demise-intro-flowers.png');
+  /* Exact supplied floral plate — same file as homepage book feature */
+  background-color: #120f0a;
+  background-image: url('/images/book-feature-moonflowers.jpg');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -634,6 +651,7 @@
 
 .demise__intro .cover {
   max-width: 260px;
+  box-shadow: none;
 }
 
 .demise__intro .book-feature__copy {
@@ -646,16 +664,52 @@
 }
 
 .demise__intro .book-feature__cta {
+  margin-top: 0;
+}
+
+/* Demise page only: Enter The Riven + Check out (coming soon) */
+.demise__intro .book-feature__cta-row {
   margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.demise__intro .book-feature__cta--soon {
+  cursor: default;
+  pointer-events: none;
+  opacity: 0.72;
+  border-color: rgba(184, 149, 94, 0.45);
+  color: rgba(232, 220, 196, 0.78);
+}
+
+.demise__intro .book-feature__cta-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  line-height: 1.15;
+}
+
+.demise__intro .book-feature__cta-soon {
+  font-size: 0.55rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.9;
 }
 
 .demise__frame {
-  width: min(920px, 100%);
+  /* Full-bleed artwork flush to section edge — no bottom gap / black strip */
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
-  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  line-height: 0;
 }
 
 @media (max-width: 859px) {
@@ -664,146 +718,419 @@
     text-align: center;
     margin-inline: auto;
   }
+
+  .demise__intro .book-feature__cta-row {
+    justify-content: center;
+  }
+
+  .demise__intro .book-feature__cta-stack {
+    align-items: center;
+  }
 }
 
 .demise__canvas {
   position: relative;
-  width: min(860px, 100%);
-  aspect-ratio: 1;
+  width: 100%;
   isolation: isolate;
   scroll-margin-top: 1.25rem;
+  background: transparent;
+  margin: 0;
+  padding: 0;
 }
 
 .demise__poster {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
-  border-radius: 2px;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
-  animation: demise-breathe 7.5s ease-in-out infinite;
-}
-
-@keyframes demise-breathe {
-  0%,
-  100% {
-    filter: brightness(1);
-  }
-  50% {
-    filter: brightness(1.04);
-  }
-}
-
-.demise__hit {
-  position: absolute;
-  z-index: 6;
-  display: block;
-  border: 0;
-  background: transparent;
-  padding: 0;
-}
-
-.demise__hit--brand {
-  top: 2.5%;
-  left: 3%;
-  width: 22%;
-  height: 10%;
-}
-
-.demise__hit-nav {
-  position: absolute;
-  z-index: 6;
-  inset: 3% 3% auto auto;
-  width: 42%;
-  height: 6%;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.15rem;
-}
-
-.demise__hit-nav .demise__hit {
-  position: relative;
-  inset: auto;
-  width: 100%;
-  height: 100%;
-}
-
-.demise__hotspot {
-  position: absolute;
-  z-index: 6;
-  width: 30%;
-  height: 12%;
-  padding: 0;
-  border: 0;
+  vertical-align: top;
   border-radius: 0;
-  background: transparent;
-  color: inherit;
+  box-shadow: none;
+  margin: 0;
+  /* Exact artwork — no filters / stretch beyond intrinsic ratio */
+  filter: none;
 }
 
-.demise__hotspot:not(.is-inert) {
-  cursor: pointer;
-}
-
-.demise__hotspot.is-inert {
-  cursor: default;
+/* Live typography over text-free Riven art (match reference lettering) */
+.demise__ui {
+  --riven-gold: #c9a36a;
+  --riven-gold-soft: rgba(201, 163, 106, 0.88);
+  position: absolute;
+  inset: 0;
+  z-index: 4;
   pointer-events: none;
+  color: var(--riven-gold);
+  font-family: 'Cinzel', var(--font-display), serif;
+  line-height: normal;
+  text-rendering: geometricPrecision;
 }
 
-.demise__hotspot:not(.is-inert):hover,
-.demise__hotspot.is-active {
-  outline: 1px solid rgba(184, 149, 94, 0.28);
-  outline-offset: 2px;
-  background: transparent;
+.demise__brand {
+  position: absolute;
+  top: 3.8%;
+  left: 2.2%;
+  width: min(18%, 11.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  text-decoration: none;
+  color: inherit;
+  pointer-events: auto;
+  z-index: 5;
 }
 
-.demise__hotspot--tl {
-  top: 10%;
-  left: 4%;
+.demise__brand-star {
+  font-size: clamp(0.55rem, 1.1vw, 0.75rem);
+  line-height: 1;
+  opacity: 0.95;
+  margin-bottom: 0.15rem;
 }
 
-.demise__hotspot--tr {
-  top: 9%;
-  right: 3%;
-  width: 32%;
+.demise__brand-title {
+  font-size: clamp(1.05rem, 2.35vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  padding-right: 0.42em; /* optical balance for tracking */
 }
 
-.demise__hotspot--bl {
-  bottom: 9%;
-  left: 4%;
+.demise__brand-sub {
+  font-size: clamp(0.42rem, 0.85vw, 0.62rem);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--riven-gold-soft);
+  margin-top: 0.2rem;
+  padding-right: 0.28em;
 }
 
-.demise__hotspot--br {
-  bottom: 9%;
-  right: 3.5%;
+.demise__brand-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 0.55rem;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--riven-gold) 18%,
+    var(--riven-gold) 82%,
+    transparent 100%
+  );
+  position: relative;
 }
 
-.demise__panel {
-  margin-top: 1.15rem;
-  max-width: 28rem;
+.demise__brand-rule::after {
+  content: '◆';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.35rem;
+  color: var(--riven-gold);
+  line-height: 1;
+}
+
+.demise__books {
+  position: absolute;
+  top: 22%;
+  left: 2.6%;
+  width: min(11%, 6.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.28rem, 0.7vw, 0.48rem);
+  z-index: 5;
+}
+
+.demise__book {
+  font-size: clamp(0.42rem, 0.82vw, 0.58rem);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--riven-gold-soft);
+  white-space: nowrap;
+  padding-right: 0.22em;
+}
+
+.demise__book.is-current {
+  color: var(--riven-gold);
+}
+
+.demise__books-rule {
+  display: block;
+  width: 2.4rem;
+  max-width: 70%;
+  height: 1px;
+  background: var(--riven-gold-soft);
+  opacity: 0.7;
+  margin-bottom: 0.15rem;
+}
+
+.demise__books-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin-top: 0.1rem;
+}
+
+.demise__books-foot .demise__books-rule {
+  margin: 0;
+}
+
+.demise__books-star {
+  font-size: 0.4rem;
+  opacity: 0.9;
+  margin-left: 0.85rem;
+}
+
+.demise__portal {
+  position: absolute;
+  left: 50%;
+  top: 59.5%;
+  transform: translateX(-50%);
+  width: min(42%, 22rem);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
+  z-index: 5;
 }
 
-.demise__panel-num {
-  font-size: 0.65rem;
-  letter-spacing: 0.32em;
-  color: var(--accent);
-}
-
-.demise__panel-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  font-weight: 400;
-  letter-spacing: 0.16em;
+.demise__portal-title {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.6vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.38em;
   text-transform: uppercase;
+  line-height: 1.1;
+  padding-right: 0.38em;
 }
 
-.demise__panel-blurb {
-  color: var(--ink-muted);
-  line-height: 1.7;
+.demise__portal-tag {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.55rem, 1.15vw, 0.82rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--riven-gold-soft);
+  line-height: 1.35;
+  max-width: 22em;
+}
+
+.demise__ornament {
+  display: block;
+  width: 3.2rem;
+  height: 0.55rem;
+  margin-top: 0.15rem;
+  position: relative;
+}
+
+.demise__ornament::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--riven-gold-soft) 20%,
+    var(--riven-gold-soft) 80%,
+    transparent
+  );
+}
+
+.demise__ornament::after {
+  content: '✦';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.42rem;
+  color: var(--riven-gold);
+  background: transparent;
+  line-height: 1;
+}
+
+.demise__ornament--node {
+  width: 2.4rem;
+  margin-top: 0.2rem;
+}
+
+.demise__node {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  width: min(18%, 11rem);
+  text-align: center;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  pointer-events: none;
+}
+
+.demise__node.is-clickable {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.demise__node.is-clickable:hover .demise__node-ring,
+.demise__node.is-clickable:focus-visible .demise__node-ring {
+  box-shadow: 0 0 0 1px rgba(201, 163, 106, 0.55);
+}
+
+.demise__node.is-clickable:focus-visible {
+  outline: none;
+}
+
+.demise__node-num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(1.7rem, 3.2vw, 2.35rem);
+  height: clamp(1.7rem, 3.2vw, 2.35rem);
+}
+
+.demise__node-ring {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid var(--riven-gold);
+  box-shadow: inset 0 0 0 1px rgba(201, 163, 106, 0.35);
+  font-size: clamp(0.48rem, 0.95vw, 0.68rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  padding-left: 0.12em;
+}
+
+.demise__node-arc {
+  position: absolute;
+  left: 50%;
+  width: 140%;
+  height: 70%;
+  border: 1px solid var(--riven-gold-soft);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.demise__node--tl .demise__node-arc,
+.demise__node--tr .demise__node-arc {
+  top: -18%;
+  transform: translateX(-50%);
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  clip-path: inset(0 0 45% 0);
+}
+
+.demise__node--bl .demise__node-arc,
+.demise__node--br .demise__node-arc {
+  bottom: -22%;
+  transform: translateX(-50%);
+  border-top-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  clip-path: inset(45% 0 0 0);
+}
+
+.demise__node-title {
+  font-size: clamp(0.55rem, 1.15vw, 0.85rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  padding-right: 0.28em;
+  margin-top: 0.15rem;
+}
+
+.demise__node-blurb {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.48rem, 0.95vw, 0.7rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--riven-gold-soft);
+  line-height: 1.3;
+  max-width: 14em;
+}
+
+/* Node positions — number rings aligned to reference Image 2 */
+.demise__node--tl {
+  top: 17.5%;
+  left: 31.5%;
+  transform: translateX(-50%);
+}
+
+.demise__node--tr {
+  top: 18.5%;
+  left: 70%;
+  transform: translateX(-50%);
+}
+
+.demise__node--bl {
+  top: 69%;
+  left: 28%;
+  transform: translateX(-50%);
+}
+
+.demise__node--br {
+  top: 67.5%;
+  left: 75.5%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 720px) {
+  .demise__brand {
+    width: min(28%, 8.5rem);
+  }
+
+  .demise__books {
+    width: min(16%, 5rem);
+    gap: 0.22rem;
+  }
+
+  .demise__portal {
+    width: min(56%, 18rem);
+    top: 57%;
+  }
+
+  .demise__node {
+    width: min(28%, 9rem);
+  }
+
+  .demise__node--tl {
+    left: 28%;
+    top: 15%;
+  }
+
+  .demise__node--tr {
+    left: 72%;
+    top: 15%;
+  }
+
+  .demise__node--bl {
+    left: 26%;
+    top: 70%;
+  }
+
+  .demise__node--br {
+    left: 76%;
+    top: 68%;
+  }
 }
 
 .demise__panel-note {
@@ -1046,8 +1373,256 @@
   margin-bottom: 0.45rem;
 }
 
-@media (max-width: 640px) {
-  .demise__hit-nav {
-    width: 48%;
-  }
+/* ─── Atlas page (three realms + Elysia map) ─────────── */
+
+.atlas-page {
+  min-height: 100svh;
+  color: #e8dcc4;
+}
+
+.atlas-page--realms {
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 7vw, 5rem);
+}
+
+.atlas-page__inner {
+  width: min(1100px, 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.atlas-page__back {
+  align-self: flex-start;
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(232, 220, 196, 0.72);
+  border-bottom: 1px solid rgba(184, 149, 94, 0.35);
+  padding: 0.15rem 0;
+  background: transparent;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.atlas-page__back:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.atlas-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 36rem;
+}
+
+.atlas-page__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f4efe6;
+  line-height: 1.05;
+}
+
+.atlas-page__lede {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  line-height: 1.7;
+  color: rgba(244, 239, 230, 0.82);
+}
+
+.atlas-page__scene {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+
+.atlas-page__art {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.atlas-page__veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.atlas-page__veil img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: blur(3.5px);
+  transform: scale(1.035);
+}
+
+.atlas-page__veil--akasha {
+  top: 0;
+  height: 31%;
+}
+
+.atlas-page__veil--akasha img {
+  transform-origin: top center;
+}
+
+.atlas-page__veil--tenebris {
+  bottom: 0;
+  height: 33%;
+}
+
+.atlas-page__veil--tenebris img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  transform-origin: bottom center;
+}
+
+.atlas-page__soon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.atlas-page__soon--akasha {
+  top: 0;
+  height: 31%;
+}
+
+.atlas-page__soon--tenebris {
+  bottom: 0;
+  height: 33%;
+}
+
+.atlas-page__hit--elysia {
+  position: absolute;
+  z-index: 4;
+  left: 6%;
+  right: 6%;
+  top: 30%;
+  height: 38%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: outline-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.atlas-page__hit--elysia:hover,
+.atlas-page__hit--elysia:focus-visible {
+  outline: 1px solid rgba(184, 149, 94, 0.4);
+  outline-offset: 3px;
+  background: rgba(184, 149, 94, 0.04);
+}
+
+/* Elysia full map */
+.atlas-page--elysia {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  box-sizing: border-box;
+}
+
+.atlas-page__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.atlas-page__return {
+  margin-top: 0;
+}
+
+.atlas-page__zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid rgba(184, 149, 94, 0.35);
+  padding: 0.35rem 0.55rem;
+}
+
+.atlas-page__zoom-btn {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(184, 149, 94, 0.4);
+  background: transparent;
+  color: #e8dcc4;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.atlas-page__zoom-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.atlas-page__zoom-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.atlas-page__zoom-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(232, 220, 196, 0.75);
+  min-width: 2.75rem;
+  text-align: center;
+}
+
+.atlas-page__map-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-height: 0;
+}
+
+.atlas-page__map-kicker {
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.atlas-page__map-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4efe6;
+}
+
+.atlas-page__map-scroller {
+  flex: 1;
+  overflow: auto;
+  max-height: min(78svh, 1100px);
+  border: 1px solid rgba(184, 149, 94, 0.28);
+  background: rgba(8, 5, 4, 0.35);
+  -webkit-overflow-scrolling: touch;
+}
+
+.atlas-page__map {
+  height: auto;
+  max-width: none;
+  display: block;
+  margin-inline: auto;
 }
