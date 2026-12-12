@@ -14,24 +14,64 @@ export function Characters({ onBackToRiven }: CharactersProps) {
     }
   }, [])
 
+  const scrollToArchive = () => {
+    document
+      .getElementById('characters-archive')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
     <div className="characters-page moonflower-ground">
-      <div className="characters-page__inner">
-        {onBackToRiven ? (
+      <section className="characters-cover" aria-label="Characters 01 cover">
+        <motion.img
+          className="characters-cover__art"
+          src="/images/characters-01-cover.jpg"
+          alt="Characters 01 — a dual-natured woman whose face is split by a luminous fracture, flanked by a hooded reaper, a crow, and an ornate scythe."
+          width={1024}
+          height={576}
+          decoding="async"
+          fetchPriority="high"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+        />
+
+        <div className="characters-cover__ui">
+          {onBackToRiven ? (
+            <button
+              type="button"
+              className="atlas-page__back characters-cover__back"
+              onClick={onBackToRiven}
+            >
+              ← The Riven
+            </button>
+          ) : null}
+
+          <div className="characters-cover__titles">
+            <p className="characters-cover__eyebrow">01 · Characters</p>
+            <h1 className="characters-cover__title">Characters</h1>
+            <p className="characters-cover__lede">
+              The people who shape the story.
+            </p>
+          </div>
+
           <button
             type="button"
-            className="atlas-page__back"
-            onClick={onBackToRiven}
+            className="hero__cta characters-cover__cta"
+            onClick={scrollToArchive}
           >
-            ← The Riven
+            <span className="hero__cta-dot" aria-hidden />
+            Enter the archive
           </button>
-        ) : null}
+        </div>
+      </section>
 
+      <div className="characters-page__inner" id="characters-archive">
         <header className="characters-page__header">
           <p className="eyebrow">01 · Characters</p>
-          <h1 className="characters-page__title">Characters</h1>
+          <h2 className="characters-page__title">The archive</h2>
           <p className="characters-page__lede">
-            The people who shape the story.
+            Portrait plates and accounts of those who dwell in Demise.
           </p>
         </header>
 
