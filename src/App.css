@@ -683,14 +683,14 @@
 }
 
 .demise__frame {
-  /* Full-bleed so side gutters stay inside the floral cathedral scene */
+  /* Full-bleed artwork; floral moonflower ground shows around/beneath — no solid black fill */
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding-inline: 0;
   margin-top: clamp(1.25rem, 3.5vw, 2.5rem);
-  background: #050302;
+  background: transparent;
 }
 
 @media (max-width: 859px) {
@@ -712,18 +712,15 @@
 .demise__canvas {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
   isolation: isolate;
   scroll-margin-top: 1.25rem;
-  overflow: hidden;
-  background: #050302;
+  /* Transparent so moonflower-ground florals remain visible around the artwork */
+  background: transparent;
 }
 
 .demise__poster {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
+  height: auto;
   display: block;
   border-radius: 0;
   box-shadow: none;
@@ -833,12 +830,6 @@
 }
 
 @media (max-width: 720px) {
-  .demise__canvas {
-    /* Keep the full scene readable on narrow screens */
-    aspect-ratio: 16 / 10;
-    min-height: 16rem;
-  }
-
   .demise__hotspot {
     width: 22%;
     height: 16%;
