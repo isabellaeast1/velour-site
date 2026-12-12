@@ -2094,61 +2094,69 @@
 
 .char-poster__masthead {
   position: absolute;
-  top: 3.5%;
+  top: 2.8%;
   left: 50%;
   transform: translateX(-50%);
-  width: min(90%, 28rem);
+  width: min(92%, 32rem);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.28rem;
 }
 
 .char-poster__series {
   margin: 0;
-  font-size: clamp(0.55rem, 1.2vw, 0.72rem);
-  letter-spacing: 0.48em;
+  font-size: clamp(0.62rem, 1.35vw, 0.82rem);
+  letter-spacing: 0.55em;
   text-transform: uppercase;
   color: var(--char-ivory);
-  padding-right: 0.48em;
+  padding-right: 0.55em;
+  font-weight: 500;
 }
 
-.char-poster__kicker {
-  margin: 0;
+.char-poster__rule {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  font-size: clamp(0.42rem, 0.95vw, 0.58rem);
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: rgba(243, 233, 212, 0.88);
-  white-space: nowrap;
+  gap: 0.35rem;
+  width: min(70%, 16rem);
 }
 
-.char-poster__kicker-line {
-  display: block;
-  width: clamp(1.5rem, 4vw, 2.75rem);
+.char-poster__rule-line {
+  flex: 1;
   height: 1px;
   background: linear-gradient(
     90deg,
     transparent,
-    var(--char-gold),
+    var(--char-gold) 35%,
+    var(--char-gold) 65%,
     transparent
   );
 }
 
-.char-poster__kicker-star {
-  color: var(--char-gold);
-  font-size: 0.45rem;
+.char-poster__rule-star {
+  color: var(--char-gold-bright);
+  font-size: 0.55rem;
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(240, 216, 154, 0.55);
+}
+
+.char-poster__kicker {
+  margin: 0.15rem 0 0;
+  font-size: clamp(0.4rem, 0.9vw, 0.55rem);
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(243, 233, 212, 0.9);
+  white-space: nowrap;
+  padding-right: 0.36em;
 }
 
 .char-poster__quote {
   position: absolute;
-  top: 11%;
-  right: 4%;
-  width: min(38%, 15rem);
+  top: 10.5%;
+  right: 3.5%;
+  width: min(36%, 14.5rem);
   margin: 0;
   text-align: right;
 }
@@ -2157,124 +2165,161 @@
   margin: 0;
   font-family: var(--font-display), Georgia, serif;
   font-style: italic;
-  font-size: clamp(0.72rem, 1.55vw, 1.05rem);
+  font-size: clamp(0.78rem, 1.65vw, 1.12rem);
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--char-ivory);
 }
 
 .char-poster__identity {
   position: absolute;
-  left: 5%;
-  top: 34%;
-  width: min(48%, 18rem);
+  left: 4%;
+  top: 36%;
+  width: min(46%, 17rem);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
+  align-items: center;
+  text-align: center;
+  gap: 0.2rem;
 }
 
 .char-poster__celestial {
   position: absolute;
-  left: -8%;
-  top: -35%;
-  width: clamp(7rem, 18vw, 11rem);
-  height: clamp(7rem, 18vw, 11rem);
+  left: 50%;
+  top: 50%;
+  width: clamp(9.5rem, 24vw, 14rem);
+  height: clamp(9.5rem, 24vw, 14rem);
+  transform: translate(-50%, -52%);
   pointer-events: none;
-  opacity: 0.85;
+  opacity: 0.9;
+  z-index: 0;
 }
 
 .char-poster__orbit {
   position: absolute;
-  inset: 8%;
-  border: 1px solid rgba(228, 196, 122, 0.55);
+  inset: 6%;
+  border: 1px solid rgba(228, 196, 122, 0.5);
   border-radius: 50%;
 }
 
 .char-poster__orbit--inner {
-  inset: 22%;
-  border-color: rgba(228, 196, 122, 0.35);
+  inset: 14%;
+  border-color: rgba(228, 196, 122, 0.32);
+}
+
+.char-poster__cross {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: rgba(228, 196, 122, 0.45);
+}
+
+.char-poster__cross--v {
+  width: 1px;
+  height: 78%;
+  transform: translate(-50%, -50%);
+}
+
+.char-poster__cross--h {
+  width: 78%;
+  height: 1px;
+  transform: translate(-50%, -50%);
 }
 
 .char-poster__north {
   position: absolute;
   left: 50%;
-  top: 4%;
+  top: 2%;
   transform: translateX(-50%);
   color: var(--char-gold-bright);
-  font-size: clamp(0.85rem, 2vw, 1.25rem);
-  text-shadow: 0 0 12px rgba(228, 196, 122, 0.55);
-}
-
-.char-poster__num {
-  margin: 0;
-  font-size: clamp(0.5rem, 1vw, 0.65rem);
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: var(--char-gold);
+  font-size: clamp(0.9rem, 2.1vw, 1.35rem);
+  text-shadow: 0 0 14px rgba(228, 196, 122, 0.65);
 }
 
 .char-poster__name {
+  position: relative;
+  z-index: 1;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  align-items: center;
+  gap: 0.05rem;
   font-weight: 600;
-  line-height: 0.95;
+  line-height: 0.92;
   color: var(--char-gold-bright);
-  text-shadow:
-    0 0 1px rgba(0, 0, 0, 0.95),
-    0 2px 8px rgba(0, 0, 0, 0.75),
-    0 0 22px rgba(228, 196, 122, 0.35);
+  background: linear-gradient(
+    180deg,
+    #f7e7b5 0%,
+    #e4c47a 45%,
+    #c9a14e 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.95))
+    drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75))
+    drop-shadow(0 0 18px rgba(228, 196, 122, 0.35));
 }
 
 .char-poster__name-first,
 .char-poster__name-rest {
   display: block;
-  font-size: clamp(1.55rem, 4.2vw, 2.85rem);
-  letter-spacing: 0.14em;
+  font-size: clamp(1.7rem, 4.6vw, 3.05rem);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding-right: 0.14em;
+  padding-right: 0.18em;
 }
 
 .char-poster__epithet {
-  margin: 0.25rem 0 0;
+  position: relative;
+  z-index: 1;
+  margin: 0.35rem 0 0;
   font-family: var(--font-display), Georgia, serif;
   font-style: italic;
   font-size: clamp(0.75rem, 1.4vw, 0.95rem);
   color: rgba(243, 233, 212, 0.85);
+  -webkit-text-fill-color: rgba(243, 233, 212, 0.85);
+  filter: none;
 }
 
 .char-poster__traits-wrap {
   position: absolute;
   left: 50%;
-  bottom: 18%;
+  bottom: 16.5%;
   transform: translateX(-50%);
-  width: min(78%, 28rem);
+  width: min(76%, 26rem);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .char-poster__traits-ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   font-size: clamp(0.55rem, 1.1vw, 0.72rem);
-  letter-spacing: 0.35em;
   color: var(--char-gold);
+  letter-spacing: 0;
+}
+
+.char-poster__traits-diamond {
+  font-size: 0.45em;
+  opacity: 0.9;
 }
 
 .char-poster__traits {
   margin: 0;
   width: 100%;
   text-align: center;
-  font-size: clamp(0.52rem, 1.15vw, 0.72rem);
+  font-size: clamp(0.5rem, 1.1vw, 0.7rem);
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--char-gold);
-  padding: 0.55rem 0.85rem;
-  background: rgba(8, 5, 4, 0.55);
-  border: 1px solid rgba(228, 196, 122, 0.28);
+  padding: 0.58rem 0.9rem;
+  background: rgba(8, 5, 4, 0.58);
+  border: 1px solid rgba(228, 196, 122, 0.3);
   box-sizing: border-box;
 }
 
@@ -2284,32 +2329,31 @@
 
 .char-poster__sections {
   position: absolute;
-  left: 4%;
-  bottom: 4.5%;
+  left: 3.5%;
+  bottom: 3.8%;
   display: flex;
   align-items: flex-start;
-  gap: clamp(0.65rem, 2vw, 1.35rem);
-  max-width: 72%;
+  gap: 0;
+  max-width: 78%;
 }
 
 .char-poster__section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
-  min-width: 3.5rem;
-  padding-right: clamp(0.45rem, 1.5vw, 1rem);
-  border-right: 1px solid rgba(228, 196, 122, 0.28);
+  gap: 0.35rem;
+  min-width: 4.25rem;
+  padding: 0 clamp(0.55rem, 1.8vw, 1.15rem);
+  border-right: 1px solid rgba(228, 196, 122, 0.3);
 }
 
 .char-poster__section:last-child {
   border-right: 0;
-  padding-right: 0;
 }
 
 .char-poster__icon {
-  width: clamp(1.1rem, 2.2vw, 1.45rem);
-  height: clamp(1.1rem, 2.2vw, 1.45rem);
+  width: clamp(1.25rem, 2.5vw, 1.65rem);
+  height: clamp(1.25rem, 2.5vw, 1.65rem);
   color: var(--char-gold);
 }
 
@@ -2319,11 +2363,11 @@
 }
 
 .char-poster__section-label {
-  font-size: clamp(0.4rem, 0.85vw, 0.55rem);
-  letter-spacing: 0.26em;
+  font-size: clamp(0.38rem, 0.82vw, 0.52rem);
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--char-ivory);
-  padding-right: 0.26em;
+  padding-right: 0.28em;
 }
 
 .char-poster__section-body {
@@ -2338,27 +2382,26 @@
 
 @media (max-width: 720px) {
   .char-poster__quote {
-    top: 10%;
-    width: min(46%, 12rem);
+    top: 9.5%;
+    width: min(44%, 11.5rem);
   }
 
   .char-poster__identity {
-    top: 36%;
-    width: min(58%, 14rem);
+    top: 38%;
+    width: min(56%, 13.5rem);
   }
 
   .char-poster__traits-wrap {
-    bottom: 16%;
+    bottom: 15%;
     width: min(90%, 22rem);
   }
 
   .char-poster__sections {
-    max-width: 92%;
-    gap: 0.45rem;
+    max-width: 94%;
   }
 
   .char-poster__section {
     min-width: 0;
-    padding-right: 0.4rem;
+    padding: 0 0.4rem;
   }
 }

@@ -7,54 +7,66 @@ type CharacterPosterProps = {
 function SectionIcon({ id }: { id: string }) {
   switch (id) {
     case 'identity':
+      /* Crescent cradling a star */
       return (
-        <svg className="char-poster__icon" viewBox="0 0 32 32" aria-hidden>
+        <svg className="char-poster__icon" viewBox="0 0 40 40" aria-hidden>
           <path
-            d="M10 22c4-7 8-7 12 0"
+            d="M24 8a12 12 0 1 0 0 24 10 10 0 0 1 0-24z"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.2"
+            strokeWidth="1.15"
           />
           <path
-            d="M16 8l1.1 3.4H21l-2.8 2.1.9 3.5L16 15.2l-3.1 1.8.9-3.5L11 11.4h3.9z"
+            d="M27 14l.7 2.2H30l-1.8 1.35.7 2.2L27 18.5l-1.9 1.25.7-2.2L24 16.2h2.3z"
             fill="currentColor"
           />
         </svg>
       )
     case 'quotes':
       return (
-        <svg className="char-poster__icon" viewBox="0 0 32 32" aria-hidden>
+        <svg className="char-poster__icon" viewBox="0 0 40 40" aria-hidden>
           <path
-            d="M9 10h14v12H9z"
+            d="M9 12l11 3v16l-11-3V12zm22 0l-11 3v16l11-3V12z"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.2"
+            strokeWidth="1.15"
+            strokeLinejoin="round"
           />
-          <path d="M12 14h8M12 18h6" stroke="currentColor" strokeWidth="1.2" />
+          <path
+            d="M13 17.5l4 .9M13 21l5 1.1M13 24.5l4 .9M23 17.5l4 .9M23 21l5 1.1M23 24.5l4 .9"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
         </svg>
       )
     case 'aspirations':
       return (
-        <svg className="char-poster__icon" viewBox="0 0 32 32" aria-hidden>
+        <svg className="char-poster__icon" viewBox="0 0 40 40" aria-hidden>
           <path
-            d="M16 5l1.6 6.2H24l-5.1 3.8 1.9 6.2L16 17.6l-4.8 3.6 1.9-6.2L8 11.2h6.4z"
+            d="M20 4l1.2 10.2L31.5 9 24 18.5 36 20 24 21.5 31.5 31 21.2 25.8 20 36l-1.2-10.2L8.5 31 16 21.5 4 20l12-1.5L8.5 9l10.3 5.2z"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.2"
+            strokeWidth="1.1"
             strokeLinejoin="round"
           />
         </svg>
       )
     case 'flora':
       return (
-        <svg className="char-poster__icon" viewBox="0 0 32 32" aria-hidden>
-          <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+        <svg className="char-poster__icon" viewBox="0 0 40 40" aria-hidden>
           <path
-            d="M16 7c2 3 2 5 0 8-2-3-2-5 0-8zm0 18c-2-3-2-5 0-8 2 3 2 5 0 8zM7 16c3-2 5-2 8 0-3 2-5 2-8 0zm18 0c-3-2-5-2-8 0 3 2 5 2 8 0z"
+            d="M20 7c2.2 4.2 2.2 7.2 0 11.5C17.8 14.2 17.8 11.2 20 7zm0 26c-2.2-4.2-2.2-7.2 0-11.5 2.2 4.3 2.2 7.3 0 11.5zM7 20c4.2-2.2 7.2-2.2 11.5 0-4.3 2.2-7.3 2.2-11.5 0zm26 0c-4.2-2.2-7.2-2.2-11.5 0 4.3 2.2 7.3 2.2 11.5 0z"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.1"
           />
+          <path
+            d="M12.5 12.5c3.5 1.5 5.5 3.5 7.5 7.5-4-2-6-4-7.5-7.5zm15 15c-3.5-1.5-5.5-3.5-7.5-7.5 4 2 6 4 7.5 7.5zM27.5 12.5c-3.5 1.5-5.5 3.5-7.5 7.5 4-2 6-4 7.5-7.5zm-15 15c3.5-1.5 5.5-3.5 7.5-7.5-4 2-6 4-7.5 7.5z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <circle cx="20" cy="20" r="1.6" fill="currentColor" />
         </svg>
       )
     default:
@@ -89,22 +101,23 @@ export function CharacterPoster({ character }: CharacterPosterProps) {
       <div className="char-poster__ui">
         <header className="char-poster__masthead">
           <p className="char-poster__series">Demise</p>
-          <p className="char-poster__kicker">
-            <span className="char-poster__kicker-line" aria-hidden />
-            <span className="char-poster__kicker-star" aria-hidden>
-              ✦
-            </span>
-            <span>Character Introduction</span>
-            <span className="char-poster__kicker-star" aria-hidden>
-              ✦
-            </span>
-            <span className="char-poster__kicker-line" aria-hidden />
-          </p>
+          <div className="char-poster__rule" aria-hidden>
+            <span className="char-poster__rule-line" />
+            <span className="char-poster__rule-star">✦</span>
+            <span className="char-poster__rule-line" />
+          </div>
+          <p className="char-poster__kicker">Character Introduction</p>
         </header>
 
         {character.quote ? (
           <blockquote className="char-poster__quote">
-            <p>“{character.quote}”</p>
+            <p>
+              I will fight for my life,
+              <br />
+              but I will fight harder
+              <br />
+              for the people I love.
+            </p>
           </blockquote>
         ) : null}
 
@@ -112,9 +125,10 @@ export function CharacterPoster({ character }: CharacterPosterProps) {
           <div className="char-poster__celestial" aria-hidden>
             <span className="char-poster__orbit" />
             <span className="char-poster__orbit char-poster__orbit--inner" />
+            <span className="char-poster__cross char-poster__cross--v" />
+            <span className="char-poster__cross char-poster__cross--h" />
             <span className="char-poster__north">✦</span>
           </div>
-          <p className="char-poster__num">{character.num}</p>
           <h2
             className="char-poster__name"
             id={`character-title-${character.id}`}
@@ -132,7 +146,9 @@ export function CharacterPoster({ character }: CharacterPosterProps) {
         {character.traits && character.traits.length > 0 ? (
           <div className="char-poster__traits-wrap">
             <span className="char-poster__traits-ornament" aria-hidden>
-              ☽ ◆ ☾
+              <span>☽</span>
+              <span className="char-poster__traits-diamond">◆</span>
+              <span>☾</span>
             </span>
             <p className="char-poster__traits">
               {character.traits.map((trait, i) => (
