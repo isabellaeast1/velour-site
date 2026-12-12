@@ -2271,6 +2271,12 @@
   -webkit-text-fill-color: var(--char-gold-bright);
 }
 
+/* Long surnames (e.g. Valentine): same style, slightly smaller to fit the compass */
+.char-poster--name-fit .char-poster__name-first,
+.char-poster--name-fit .char-poster__name-rest {
+  font-size: clamp(1.48rem, 4vw, 2.62rem);
+}
+
 .char-poster__epithet {
   position: relative;
   z-index: 1;
