@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { CharacterEntry } from '../data/characters'
 
 type CharacterPosterProps = {
@@ -79,6 +80,7 @@ function SectionIcon({ id }: { id: string }) {
 }
 
 export function CharacterPoster({ character }: CharacterPosterProps) {
+  const [paintingRevealed, setPaintingRevealed] = useState(false)
   const nameParts = character.name.split(/\s+/)
   const firstName = nameParts[0] ?? character.name
   const restName = nameParts.slice(1).join(' ')
@@ -88,6 +90,7 @@ export function CharacterPoster({ character }: CharacterPosterProps) {
       : character.quote
         ? [character.quote]
         : null
+  const easel = character.easelReveal
 
   return (
     <article
@@ -103,6 +106,47 @@ export function CharacterPoster({ character }: CharacterPosterProps) {
         height={1024}
         decoding="async"
       />
+
+      {easel ? (
+        <div
+          className={
+            paintingRevealed
+              ? 'char-poster__easel is-revealed'
+              : 'char-poster__easel'
+          }
+          style={{
+            left: `${easel.left}%`,
+            top: `${easel.top}%`,
+            width: `${easel.width}%`,
+            height: `${easel.height}%`,
+          }}
+        >
+          <img
+            className="char-poster__easel-revealed"
+            src={easel.revealedSrc}
+            alt={paintingRevealed ? easel.revealedAlt : ''}
+            decoding="async"
+            draggable={false}
+          />
+          <button
+            type="button"
+            className="char-poster__easel-cloth"
+            aria-label="Lift the cloth to reveal the painting"
+            aria-expanded={paintingRevealed}
+            aria-controls={`easel-reveal-${character.id}`}
+            disabled={paintingRevealed}
+            onClick={() => setPaintingRevealed(true)}
+          >
+            <img
+              id={`easel-reveal-${character.id}`}
+              src={easel.coveredSrc}
+              alt=""
+              decoding="async"
+              draggable={false}
+            />
+          </button>
+        </div>
+      ) : null}
 
       <div className="char-poster__ui">
         <header className="char-poster__masthead">

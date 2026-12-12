@@ -10,6 +10,20 @@ export type CharacterSection = {
   body?: string
 }
 
+/** Interactive easel cloth reveal — percentages relative to intro art box */
+export type CharacterEaselReveal = {
+  /** Exact covered easel crop matching the intro art region */
+  coveredSrc: string
+  /** Fully uncovered painting reference */
+  revealedSrc: string
+  revealedAlt: string
+  /** Hotspot box as % of the poster art */
+  left: number
+  top: number
+  width: number
+  height: number
+}
+
 export type CharacterEntry = {
   id: string
   name: string
@@ -25,6 +39,8 @@ export type CharacterEntry = {
   quoteLines?: string[]
   traits?: string[]
   sections?: CharacterSection[]
+  /** Optional burgundy-cloth reveal over the easel painting */
+  easelReveal?: CharacterEaselReveal
   /** Legacy directory fields (optional) */
   summary?: string
   lore?: string
@@ -72,5 +88,15 @@ export const characters: CharacterEntry[] = [
     ],
     traits: ['Vivacious', 'Artistic', 'Unyielding'],
     sections: characterSections,
+    easelReveal: {
+      coveredSrc: '/images/characters/sarah-briar-easel-covered.jpg',
+      revealedSrc: '/images/characters/sarah-briar-painting-revealed.png',
+      revealedAlt:
+        'Charcoal sketch on Sarah’s easel — a gaunt grinning face with hollow eyes, fully uncovered.',
+      left: 81.3906,
+      top: 27.1484,
+      width: 18.3027,
+      height: 42.1875,
+    },
   },
 ]
