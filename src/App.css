@@ -824,9 +824,11 @@
 }
 
 .demise__hotspot--br {
-  bottom: 18%;
-  right: 6%;
-  width: 17%;
+  /* Atlas: larger hit so the whole 04 circle + label is one target */
+  bottom: 14%;
+  right: 4%;
+  width: 22%;
+  height: 18%;
 }
 
 @media (max-width: 720px) {
@@ -1131,4 +1133,258 @@
   .demise__hit-nav {
     width: 48%;
   }
+}
+
+/* ─── Atlas page (three realms + Elysia map) ─────────── */
+
+.atlas-page {
+  min-height: 100svh;
+  color: #e8dcc4;
+}
+
+.atlas-page--realms {
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 7vw, 5rem);
+}
+
+.atlas-page__inner {
+  width: min(1100px, 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.atlas-page__back {
+  align-self: flex-start;
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(232, 220, 196, 0.72);
+  border-bottom: 1px solid rgba(184, 149, 94, 0.35);
+  padding: 0.15rem 0;
+  background: transparent;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.atlas-page__back:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.atlas-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 36rem;
+}
+
+.atlas-page__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f4efe6;
+  line-height: 1.05;
+}
+
+.atlas-page__lede {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  line-height: 1.7;
+  color: rgba(244, 239, 230, 0.82);
+}
+
+.atlas-page__scene {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+
+.atlas-page__art {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.atlas-page__veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.atlas-page__veil img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: blur(3.5px);
+  transform: scale(1.035);
+}
+
+.atlas-page__veil--akasha {
+  top: 0;
+  height: 31%;
+}
+
+.atlas-page__veil--akasha img {
+  transform-origin: top center;
+}
+
+.atlas-page__veil--tenebris {
+  bottom: 0;
+  height: 33%;
+}
+
+.atlas-page__veil--tenebris img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  transform-origin: bottom center;
+}
+
+.atlas-page__soon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.atlas-page__soon--akasha {
+  top: 0;
+  height: 31%;
+}
+
+.atlas-page__soon--tenebris {
+  bottom: 0;
+  height: 33%;
+}
+
+.atlas-page__hit--elysia {
+  position: absolute;
+  z-index: 4;
+  left: 6%;
+  right: 6%;
+  top: 30%;
+  height: 38%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: outline-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.atlas-page__hit--elysia:hover,
+.atlas-page__hit--elysia:focus-visible {
+  outline: 1px solid rgba(184, 149, 94, 0.4);
+  outline-offset: 3px;
+  background: rgba(184, 149, 94, 0.04);
+}
+
+/* Elysia full map */
+.atlas-page--elysia {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  box-sizing: border-box;
+}
+
+.atlas-page__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.atlas-page__return {
+  margin-top: 0;
+}
+
+.atlas-page__zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid rgba(184, 149, 94, 0.35);
+  padding: 0.35rem 0.55rem;
+}
+
+.atlas-page__zoom-btn {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(184, 149, 94, 0.4);
+  background: transparent;
+  color: #e8dcc4;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.atlas-page__zoom-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.atlas-page__zoom-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.atlas-page__zoom-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(232, 220, 196, 0.75);
+  min-width: 2.75rem;
+  text-align: center;
+}
+
+.atlas-page__map-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-height: 0;
+}
+
+.atlas-page__map-kicker {
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.atlas-page__map-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4efe6;
+}
+
+.atlas-page__map-scroller {
+  flex: 1;
+  overflow: auto;
+  max-height: min(78svh, 1100px);
+  border: 1px solid rgba(184, 149, 94, 0.28);
+  background: rgba(8, 5, 4, 0.35);
+  -webkit-overflow-scrolling: touch;
+}
+
+.atlas-page__map {
+  height: auto;
+  max-width: none;
+  display: block;
+  margin-inline: auto;
 }

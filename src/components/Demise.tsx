@@ -1,5 +1,5 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { useEffect, useId, useState } from 'react'
+import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
 
 const synopsis = [
   [
@@ -85,98 +85,11 @@ type SectionId = (typeof sections)[number]['id']
 
 type DemiseProps = {
   onNavigateHome?: (hash?: string) => void
+  onNavigateAtlas?: () => void
 }
 
-function AtlasView({ onClose }: { onClose: () => void }) {
-  const titleId = useId()
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prev
-    }
-  }, [onClose])
-
-  return (
-    <motion.div
-      className="atlas"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={titleId}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.35 }}
-    >
-      <button
-        type="button"
-        className="atlas__backdrop"
-        aria-label="Close atlas"
-        onClick={onClose}
-      />
-
-      <motion.div
-        className="atlas__sheet"
-        initial={{ opacity: 0, y: 28, scale: 0.985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 18, scale: 0.99 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <header className="atlas__header">
-          <div>
-            <p className="atlas__eyebrow">04 · Atlas</p>
-            <h2 className="atlas__title" id={titleId}>
-              The world beyond the pages
-            </h2>
-          </div>
-          <button type="button" className="atlas__close" onClick={onClose}>
-            Close
-          </button>
-        </header>
-
-        <div className="atlas__stack">
-          <div className="atlas__slot atlas__slot--soon" aria-label="Akasha map coming soon">
-            <div className="atlas__slot-copy">
-              <h3 className="atlas__slot-name">Akasha</h3>
-              <p className="atlas__slot-status">Coming soon</p>
-            </div>
-          </div>
-
-          <figure className="atlas__slot atlas__slot--map">
-            <figcaption className="atlas__map-caption">
-              <span className="atlas__slot-name">Palomar</span>
-              <span className="atlas__map-sub">Elysia ✧ Earth</span>
-            </figcaption>
-            <div className="atlas__map-frame">
-              <img
-                className="atlas__map"
-                src="/images/palomar-map.png"
-                alt="Illustrated map of Palomar — Elysia, Earth. Coastal city with labeled districts, bridges, colleges, and gulf."
-              />
-            </div>
-          </figure>
-
-          <div className="atlas__slot atlas__slot--soon" aria-label="Tenebris map coming soon">
-            <div className="atlas__slot-copy">
-              <h3 className="atlas__slot-name">Tenebris</h3>
-              <p className="atlas__slot-status">Coming soon</p>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-export function Demise({ onNavigateHome }: DemiseProps) {
+export function Demise({ onNavigateHome, onNavigateAtlas }: DemiseProps) {
   const [active, setActive] = useState<SectionId | null>(null)
-  const [atlasOpen, setAtlasOpen] = useState(false)
   const current = sections.find((s) => s.id === active)
 
   useEffect(() => {
@@ -188,8 +101,7 @@ export function Demise({ onNavigateHome }: DemiseProps) {
 
   const openSection = (id: SectionId) => {
     if (id === 'atlas') {
-      setActive('atlas')
-      setAtlasOpen(true)
+      onNavigateAtlas?.()
       return
     }
     setActive((prev) => (prev === id ? null : id))
@@ -338,8 +250,7 @@ export function Demise({ onNavigateHome }: DemiseProps) {
           </nav>
 
           {sections.map((section) => {
-            const isActive =
-              active === section.id || (section.id === 'atlas' && atlasOpen)
+            const isActive = active === section.id
             const className = `demise__hotspot demise__hotspot--${section.position}${
               isActive ? ' is-active' : ''
             }${section.inert ? ' is-inert' : ''}`
@@ -361,7 +272,7 @@ export function Demise({ onNavigateHome }: DemiseProps) {
                 type="button"
                 className={className}
                 aria-label={`${section.title}. ${section.blurb}`}
-                aria-pressed={section.id === 'atlas' ? atlasOpen : active === section.id}
+                aria-pressed={active === section.id}
                 onClick={() => openSection(section.id)}
               >
                 <span className="sr-only">
@@ -386,10 +297,6 @@ export function Demise({ onNavigateHome }: DemiseProps) {
           </motion.div>
         ) : null}
       </div>
-
-      <AnimatePresence>
-        {atlasOpen ? <AtlasView onClose={() => setAtlasOpen(false)} /> : null}
-      </AnimatePresence>
     </div>
   )
 }
