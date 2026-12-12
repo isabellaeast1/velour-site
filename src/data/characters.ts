@@ -10,35 +10,6 @@ export type CharacterSection = {
   body?: string
 }
 
-/** Percentage box relative to the intro art frame */
-export type CharacterArtBox = {
-  left: number
-  top: number
-  width: number
-  height: number
-}
-
-/**
- * Layered easel reveal — original intro art stays untouched.
- * Painting is a static underlay; cloth / candle / hair are separate overlays
- * cut from existing pixels (never regenerated).
- */
-export type CharacterEaselReveal = {
-  left: number
-  top: number
-  width: number
-  height: number
-  /** Static uncovered painting layer (does not animate) */
-  paintingSrc: string
-  paintingAlt: string
-  /** Burgundy cloth cutout from the original artwork */
-  clothSrc: string
-  /** Optional candle-flame cutout from the original artwork */
-  candleFlame?: CharacterArtBox & { src: string }
-  /** Optional hair-curl cutout from the original artwork */
-  hair?: CharacterArtBox & { src: string }
-}
-
 export type CharacterEntry = {
   id: string
   name: string
@@ -54,8 +25,6 @@ export type CharacterEntry = {
   quoteLines?: string[]
   traits?: string[]
   sections?: CharacterSection[]
-  /** Optional burgundy-cloth reveal over the easel painting */
-  easelReveal?: CharacterEaselReveal
   /** Legacy directory fields (optional) */
   summary?: string
   lore?: string
@@ -103,29 +72,5 @@ export const characters: CharacterEntry[] = [
     ],
     traits: ['Vivacious', 'Artistic', 'Unyielding'],
     sections: characterSections,
-    easelReveal: {
-      left: 81.3906,
-      top: 27.1484,
-      width: 18.3027,
-      height: 42.1875,
-      paintingSrc: '/images/characters/sarah-briar-painting-static.png',
-      paintingAlt:
-        'Charcoal sketch on Sarah’s easel — a gaunt grinning face with hollow eyes, fully uncovered.',
-      clothSrc: '/images/characters/sarah-briar-cloth.png',
-      candleFlame: {
-        src: '/images/characters/sarah-briar-candle-flame.png',
-        left: 94.9898,
-        top: 62.207,
-        width: 2.6585,
-        height: 3.3203,
-      },
-      hair: {
-        src: '/images/characters/sarah-briar-hair.png',
-        left: 57.9755,
-        top: 15.918,
-        width: 19.9387,
-        height: 39.0625,
-      },
-    },
   },
 ]
