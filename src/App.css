@@ -315,7 +315,19 @@
   gap: 1rem;
 }
 
-/* Shared Demise card: cover left + copy right on moonflower ground */
+/* Moonflower Gothic stage — scoped to Demise book features only */
+.book-feature-stage {
+  width: 100%;
+  background-color: #100b08;
+  background-image: url('/images/book-feature-moonflowers.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2.5rem);
+  box-sizing: border-box;
+}
+
+/* Shared Demise card: cover left + copy right */
 .book-feature {
   width: min(920px, var(--content));
   margin-inline: auto;
@@ -323,6 +335,10 @@
   gap: clamp(2.75rem, 7vw, 5.5rem);
   align-items: center;
   padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+}
+
+.book-feature-stage .book-feature {
+  padding: 0;
 }
 
 .book-feature__cover {
@@ -616,9 +632,9 @@
   align-items: center;
   justify-content: center;
   padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
-  /* Exact flower vignette from Isabella's blueprint — intro only */
-  background-color: #0e0906;
-  background-image: url('/images/demise-intro-flowers.png');
+  /* Same white/ivory moonflower treatment as homepage book feature */
+  background-color: #100b08;
+  background-image: url('/images/book-feature-moonflowers.png');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -683,14 +699,15 @@
 }
 
 .demise__frame {
-  /* Full-bleed artwork; floral moonflower ground shows around/beneath — no solid black fill */
+  /* Full-bleed artwork flush to section edge — no bottom gap / black strip */
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-inline: 0;
-  margin-top: clamp(1.25rem, 3.5vw, 2.5rem);
+  padding: 0;
+  margin: 0;
   background: transparent;
+  line-height: 0;
 }
 
 @media (max-width: 859px) {
@@ -714,16 +731,19 @@
   width: 100%;
   isolation: isolate;
   scroll-margin-top: 1.25rem;
-  /* Transparent so moonflower-ground florals remain visible around the artwork */
   background: transparent;
+  margin: 0;
+  padding: 0;
 }
 
 .demise__poster {
   width: 100%;
   height: auto;
   display: block;
+  vertical-align: top;
   border-radius: 0;
   box-shadow: none;
+  margin: 0;
   animation: demise-breathe 7.5s ease-in-out infinite;
 }
 
@@ -868,6 +888,8 @@
   flex-direction: column;
   align-items: center;
   gap: 0.45rem;
+  line-height: normal;
+  padding-inline: 1rem;
 }
 
 .demise__panel-num {
