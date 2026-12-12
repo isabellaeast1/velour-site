@@ -108,4 +108,21 @@ export const characters: CharacterEntry[] = [
     traits: ['Outspoken', 'Resilient', 'Protective'],
     sections: characterSections,
   },
+  {
+    id: 'kim-rahman',
+    name: 'Kim Rahman',
+    num: '05',
+    introArtSrc: '/images/characters/kim-rahman.jpg',
+    introArtAlt:
+      'Kim Rahman — long dark hair, freckles, multiple ear piercings, and a blood-spattered cream shirt, looking back over her shoulder beside white lilies and a golden fracture revealing a forensic workspace.',
+    epithet: 'The Undertaker',
+    quote:
+      'Death taught me precision. But survival taught me speed.',
+    quoteLines: [
+      'Death taught me precision.',
+      'But survival taught me speed.',
+    ],
+    traits: ['Tenacious', 'Observant', 'Disciplined'],
+    sections: characterSections,
+  },
 ]
