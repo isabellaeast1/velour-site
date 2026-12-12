@@ -82,6 +82,12 @@ export function CharacterPoster({ character }: CharacterPosterProps) {
   const nameParts = character.name.split(/\s+/)
   const firstName = nameParts[0] ?? character.name
   const restName = nameParts.slice(1).join(' ')
+  /* Slightly smaller type when a name line is long (e.g. VALENTINE) so both
+     lines stay inside the celestial compass without resizing the ring. */
+  const nameNeedsFit = Math.max(
+    firstName.length,
+    ...(restName ? restName.split(/\s+/).map((p) => p.length) : [0]),
+  ) >= 9
   const quoteLines =
     character.quoteLines && character.quoteLines.length > 0
       ? character.quoteLines
@@ -91,7 +97,7 @@ export function CharacterPoster({ character }: CharacterPosterProps) {
 
   return (
     <article
-      className="char-poster"
+      className={nameNeedsFit ? 'char-poster char-poster--name-fit' : 'char-poster'}
       id={`character-${character.id}`}
       aria-labelledby={`character-title-${character.id}`}
     >
