@@ -93,4 +93,19 @@ export const characters: CharacterEntry[] = [
     traits: ['Introspective', 'Devoted', 'Intuitive'],
     sections: characterSections,
   },
+  {
+    id: 'ruby-valentine',
+    name: 'Ruby Valentine',
+    num: '04',
+    introArtSrc: '/images/characters/ruby-valentine.jpg',
+    introArtAlt:
+      'Ruby Valentine — magenta waves, freckles, a burgundy lace camisole under a black leather jacket, looking back over her shoulder beside hibiscus, a golden fracture revealing a horse, shopping bags, and a shooting range still life.',
+    quote: "I've survived worse—and I'll keep surviving.",
+    quoteLines: [
+      "I've survived worse—",
+      "and I'll keep surviving.",
+    ],
+    traits: ['Outspoken', 'Resilient', 'Protective'],
+    sections: characterSections,
+  },
 ]
