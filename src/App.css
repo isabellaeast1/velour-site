@@ -615,6 +615,7 @@
 /* ─── Demise / The Riven ─────────────────────────────── */
 
 .demise {
+  position: relative;
   min-height: 100svh;
   color: #e8dcc4;
   display: flex;
@@ -622,6 +623,46 @@
   align-items: center;
   /* No bottom pad — was showing as a disconnected gap under Riven art */
   padding: 0;
+}
+
+/* Minimal home nav — Demise page only; does not alter existing layout */
+.demise__home-back {
+  position: absolute;
+  top: clamp(0.85rem, 2.2vw, 1.35rem);
+  left: clamp(0.85rem, 2.2vw, 1.35rem);
+  z-index: 30;
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(232, 220, 196, 0.72);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(184, 149, 94, 0.35);
+  padding: 0.2rem 0;
+  cursor: pointer;
+  transition:
+    color 0.28s var(--ease),
+    border-color 0.28s var(--ease),
+    text-shadow 0.28s var(--ease);
+}
+
+.demise__home-back:hover,
+.demise__home-back:focus-visible {
+  color: #e8c98a;
+  border-color: rgba(232, 201, 138, 0.75);
+  text-shadow: 0 0 12px rgba(184, 149, 94, 0.35);
+  outline: none;
+}
+
+@media (max-width: 720px) {
+  .demise__home-back {
+    top: 0.75rem;
+    left: 0.75rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+  }
 }
 
 .demise__intro {
