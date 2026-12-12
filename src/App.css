@@ -315,20 +315,7 @@
   gap: 1rem;
 }
 
-/* Moonflower Gothic stage — scoped to Demise book features only */
-.book-feature-stage {
-  width: 100%;
-  background-color: #1a120e;
-  background-image: url('/images/book-feature-moonflowers.png');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  /* Match reference framing: flowers fill the section, content sits in the scene */
-  padding: clamp(2.25rem, 5.5vw, 3.75rem) clamp(1rem, 4vw, 2.5rem);
-  box-sizing: border-box;
-}
-
-/* Shared Demise card: cover left + copy right */
+/* Shared Demise card: cover left + copy right on site moonflower ground */
 .book-feature {
   width: min(920px, var(--content));
   margin-inline: auto;
@@ -336,16 +323,6 @@
   gap: clamp(2.75rem, 7vw, 5.5rem);
   align-items: center;
   padding: clamp(1.5rem, 4vw, 2.5rem) 0;
-}
-
-.book-feature-stage .book-feature {
-  padding: 0;
-}
-
-/* No oversized ghost/shadow behind the cover in moonflower stages */
-.book-feature-stage .cover,
-.demise__intro .cover {
-  box-shadow: none;
 }
 
 .book-feature__cover {
@@ -639,10 +616,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(2.25rem, 5.5vw, 3.75rem) clamp(1rem, 4vw, 2.5rem);
-  /* Exact moonflower reference artwork — same as homepage book feature */
-  background-color: #1a120e;
-  background-image: url('/images/book-feature-moonflowers.png');
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
+  /* Restored: last known-good Demise flower plate (pre floral-only wipe) */
+  background-color: #0e0906;
+  background-image: url('/images/demise-intro-flowers.png');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -658,6 +635,7 @@
 
 .demise__intro .cover {
   max-width: 260px;
+  box-shadow: none;
 }
 
 .demise__intro .book-feature__copy {
@@ -848,15 +826,16 @@
 }
 
 .demise__hotspot--br {
-  /* Atlas: ONLY the numbered 04 circle (center ~82% x / 72% y) */
-  top: 69%;
-  left: 80.3%;
+  /* Atlas: ONLY the numbered 04 circle — fixed px so the hit never collapses */
+  top: 72%;
+  left: 82%;
   right: auto;
   bottom: auto;
-  width: 3.2%;
-  height: auto;
-  aspect-ratio: 1;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
+  z-index: 8;
 }
 
 @media (max-width: 720px) {
@@ -882,13 +861,13 @@
   }
 
   .demise__hotspot--br {
-    top: 68.5%;
-    left: 79%;
+    top: 72%;
+    left: 82%;
     right: auto;
     bottom: auto;
-    width: 4.8%;
-    height: auto;
-    aspect-ratio: 1;
+    width: 40px;
+    height: 40px;
+    transform: translate(-50%, -50%);
     border-radius: 50%;
   }
 }
