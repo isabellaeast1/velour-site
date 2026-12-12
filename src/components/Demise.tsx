@@ -40,7 +40,8 @@ const rivenNodes = [
     title: 'Characters',
     blurb: 'The people who shape the story.',
     position: 'tl',
-    clickable: false,
+    /** Ring-only hit — matches requested 01 circle (not the whole label stack) */
+    clickable: 'ring' as const,
   },
   {
     id: 'atelier',
@@ -48,7 +49,7 @@ const rivenNodes = [
     title: 'Atelier',
     blurb: 'Artwork and world lore.',
     position: 'tr',
-    clickable: false,
+    clickable: false as const,
   },
   {
     id: 'lexicon',
@@ -56,7 +57,7 @@ const rivenNodes = [
     title: 'Lexicon',
     blurb: 'The language of another world.',
     position: 'bl',
-    clickable: false,
+    clickable: false as const,
   },
   {
     id: 'atlas',
@@ -64,7 +65,7 @@ const rivenNodes = [
     title: 'Atlas',
     blurb: 'The lands beyond the pages.',
     position: 'br',
-    clickable: true,
+    clickable: 'node' as const,
   },
 ] as const
 
@@ -84,9 +85,14 @@ const seriesBooks = [
 type DemiseProps = {
   onNavigateHome?: (hash?: string) => void
   onNavigateAtlas?: () => void
+  onNavigateCharacters?: () => void
 }
 
-export function Demise({ onNavigateHome, onNavigateAtlas }: DemiseProps) {
+export function Demise({
+  onNavigateHome,
+  onNavigateAtlas,
+  onNavigateCharacters,
+}: DemiseProps) {
   useEffect(() => {
     document.title = 'The Riven · Demise · Velour by Elena'
     return () => {
@@ -247,15 +253,14 @@ export function Demise({ onNavigateHome, onNavigateAtlas }: DemiseProps) {
             </div>
 
             {rivenNodes.map((node) => {
-              const className = `demise__node demise__node--${node.position}${
-                node.clickable ? ' is-clickable' : ''
-              }`
-              const body = (
+              const baseClass = `demise__node demise__node--${node.position}`
+              const onNodeNavigate = () => {
+                if (node.id === 'atlas') onNavigateAtlas?.()
+                if (node.id === 'characters') onNavigateCharacters?.()
+              }
+
+              const labels = (
                 <>
-                  <span className="demise__node-num" aria-hidden>
-                    <span className="demise__node-arc" />
-                    <span className="demise__node-ring">{node.num}</span>
-                  </span>
                   <span className="demise__node-title">{node.title}</span>
                   <span className="demise__node-blurb">{node.blurb}</span>
                   {(node.position === 'bl' || node.position === 'br') && (
@@ -264,23 +269,52 @@ export function Demise({ onNavigateHome, onNavigateAtlas }: DemiseProps) {
                 </>
               )
 
-              if (node.clickable) {
+              const ring = (
+                <>
+                  <span className="demise__node-arc" aria-hidden />
+                  <span className="demise__node-ring">{node.num}</span>
+                </>
+              )
+
+              if (node.clickable === 'ring') {
+                return (
+                  <div key={node.id} className={baseClass}>
+                    <button
+                      type="button"
+                      className="demise__node-hit"
+                      aria-label={`${node.title}. ${node.blurb}`}
+                      onClick={onNodeNavigate}
+                    >
+                      {ring}
+                    </button>
+                    {labels}
+                  </div>
+                )
+              }
+
+              if (node.clickable === 'node') {
                 return (
                   <button
                     key={node.id}
                     type="button"
-                    className={className}
+                    className={`${baseClass} is-clickable`}
                     aria-label={`${node.title}. ${node.blurb}`}
-                    onClick={() => onNavigateAtlas?.()}
+                    onClick={onNodeNavigate}
                   >
-                    {body}
+                    <span className="demise__node-num" aria-hidden>
+                      {ring}
+                    </span>
+                    {labels}
                   </button>
                 )
               }
 
               return (
-                <div key={node.id} className={className} aria-hidden={false}>
-                  {body}
+                <div key={node.id} className={baseClass}>
+                  <span className="demise__node-num" aria-hidden>
+                    {ring}
+                  </span>
+                  {labels}
                 </div>
               )
             })}
