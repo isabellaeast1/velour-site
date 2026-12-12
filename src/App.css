@@ -746,177 +746,391 @@
   border-radius: 0;
   box-shadow: none;
   margin: 0;
-  /* No CSS filters — keep stained-glass / filigree sharp */
+  /* Exact artwork — no filters / stretch beyond intrinsic ratio */
   filter: none;
 }
 
-.demise__hit {
+/* Live typography over text-free Riven art (match reference lettering) */
+.demise__ui {
+  --riven-gold: #c9a36a;
+  --riven-gold-soft: rgba(201, 163, 106, 0.88);
   position: absolute;
-  z-index: 6;
-  display: block;
-  border: 0;
-  background: transparent;
-  padding: 0;
-}
-
-/* Left rail: DEMISE wordmark → home */
-.demise__hit--brand {
-  top: 6%;
-  left: 1.5%;
-  width: 14%;
-  height: 14%;
-}
-
-/* Left rail: BOOK I–X stack */
-.demise__series-rail {
-  position: absolute;
-  z-index: 6;
-  top: 24%;
-  left: 2.5%;
-  width: 11%;
-  height: 52%;
-  display: grid;
-  grid-template-rows: repeat(10, 1fr);
-  gap: 0;
-}
-
-.demise__hit--book {
-  position: relative;
-  inset: auto;
-  width: 100%;
-  height: 100%;
-}
-
-.demise__hit--book.is-soon {
+  inset: 0;
+  z-index: 4;
   pointer-events: none;
+  color: var(--riven-gold);
+  font-family: 'Cinzel', var(--font-display), serif;
+  line-height: normal;
+  text-rendering: geometricPrecision;
 }
 
-.demise__hotspot {
+.demise__brand {
   position: absolute;
-  z-index: 6;
-  width: 18%;
-  height: 14%;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  top: 3.8%;
+  left: 2.2%;
+  width: min(18%, 11.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  text-decoration: none;
   color: inherit;
+  pointer-events: auto;
+  z-index: 5;
 }
 
-.demise__hotspot:not(.is-inert) {
-  cursor: pointer;
+.demise__brand-star {
+  font-size: clamp(0.55rem, 1.1vw, 0.75rem);
+  line-height: 1;
+  opacity: 0.95;
+  margin-bottom: 0.15rem;
 }
 
-.demise__hotspot.is-inert {
-  cursor: default;
-  pointer-events: none;
+.demise__brand-title {
+  font-size: clamp(1.05rem, 2.35vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  padding-right: 0.42em; /* optical balance for tracking */
 }
 
-.demise__hotspot:not(.is-inert):hover,
-.demise__hotspot.is-active {
-  outline: 1px solid rgba(184, 149, 94, 0.45);
-  outline-offset: 2px;
-  background: transparent;
+.demise__brand-sub {
+  font-size: clamp(0.42rem, 0.85vw, 0.62rem);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--riven-gold-soft);
+  margin-top: 0.2rem;
+  padding-right: 0.28em;
 }
 
-.demise__hotspot--br:not(.is-inert):hover,
-.demise__hotspot--br.is-active {
-  background: rgba(184, 149, 94, 0.12);
+.demise__brand-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 0.55rem;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--riven-gold) 18%,
+    var(--riven-gold) 82%,
+    transparent 100%
+  );
+  position: relative;
 }
 
-/* Positions match the floral cathedral mock around the gold ring */
-.demise__hotspot--tl {
-  top: 14%;
-  left: 22%;
-}
-
-.demise__hotspot--tr {
-  top: 14%;
-  right: 6%;
-  width: 17%;
-}
-
-.demise__hotspot--bl {
-  bottom: 18%;
-  left: 22%;
-}
-
-.demise__hotspot--br {
-  /* Atlas: ONLY the numbered 04 circle — fixed px so the hit never collapses */
-  top: 72%;
-  left: 82%;
-  right: auto;
-  bottom: auto;
-  width: 34px;
-  height: 34px;
+.demise__brand-rule::after {
+  content: '◆';
+  position: absolute;
+  left: 50%;
+  top: 50%;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
-  z-index: 8;
+  font-size: 0.35rem;
+  color: var(--riven-gold);
+  line-height: 1;
 }
 
-@media (max-width: 720px) {
-  .demise__hotspot--tl {
-    top: 12%;
-    left: 20%;
-    width: 22%;
-    height: 16%;
-  }
-
-  .demise__hotspot--tr {
-    top: 12%;
-    right: 3%;
-    width: 22%;
-    height: 16%;
-  }
-
-  .demise__hotspot--bl {
-    bottom: 16%;
-    left: 20%;
-    width: 22%;
-    height: 16%;
-  }
-
-  .demise__hotspot--br {
-    top: 72%;
-    left: 82%;
-    right: auto;
-    bottom: auto;
-    width: 40px;
-    height: 40px;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-  }
+.demise__books {
+  position: absolute;
+  top: 22%;
+  left: 2.6%;
+  width: min(11%, 6.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.28rem, 0.7vw, 0.48rem);
+  z-index: 5;
 }
 
-.demise__panel {
-  margin-top: 1.15rem;
-  max-width: 28rem;
+.demise__book {
+  font-size: clamp(0.42rem, 0.82vw, 0.58rem);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--riven-gold-soft);
+  white-space: nowrap;
+  padding-right: 0.22em;
+}
+
+.demise__book.is-current {
+  color: var(--riven-gold);
+}
+
+.demise__books-rule {
+  display: block;
+  width: 2.4rem;
+  max-width: 70%;
+  height: 1px;
+  background: var(--riven-gold-soft);
+  opacity: 0.7;
+  margin-bottom: 0.15rem;
+}
+
+.demise__books-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin-top: 0.1rem;
+}
+
+.demise__books-foot .demise__books-rule {
+  margin: 0;
+}
+
+.demise__books-star {
+  font-size: 0.4rem;
+  opacity: 0.9;
+  margin-left: 0.85rem;
+}
+
+.demise__portal {
+  position: absolute;
+  left: 50%;
+  top: 59.5%;
+  transform: translateX(-50%);
+  width: min(42%, 22rem);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
-  line-height: normal;
-  padding-inline: 1rem;
+  gap: 0.35rem;
+  z-index: 5;
 }
 
-.demise__panel-num {
-  font-size: 0.65rem;
-  letter-spacing: 0.32em;
-  color: var(--accent);
-}
-
-.demise__panel-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  font-weight: 400;
-  letter-spacing: 0.16em;
+.demise__portal-title {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.6vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.38em;
   text-transform: uppercase;
+  line-height: 1.1;
+  padding-right: 0.38em;
 }
 
-.demise__panel-blurb {
-  color: var(--ink-muted);
-  line-height: 1.7;
+.demise__portal-tag {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.55rem, 1.15vw, 0.82rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--riven-gold-soft);
+  line-height: 1.35;
+  max-width: 22em;
+}
+
+.demise__ornament {
+  display: block;
+  width: 3.2rem;
+  height: 0.55rem;
+  margin-top: 0.15rem;
+  position: relative;
+}
+
+.demise__ornament::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--riven-gold-soft) 20%,
+    var(--riven-gold-soft) 80%,
+    transparent
+  );
+}
+
+.demise__ornament::after {
+  content: '✦';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.42rem;
+  color: var(--riven-gold);
+  background: transparent;
+  line-height: 1;
+}
+
+.demise__ornament--node {
+  width: 2.4rem;
+  margin-top: 0.2rem;
+}
+
+.demise__node {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  width: min(18%, 11rem);
+  text-align: center;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  pointer-events: none;
+}
+
+.demise__node.is-clickable {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.demise__node.is-clickable:hover .demise__node-ring,
+.demise__node.is-clickable:focus-visible .demise__node-ring {
+  box-shadow: 0 0 0 1px rgba(201, 163, 106, 0.55);
+}
+
+.demise__node.is-clickable:focus-visible {
+  outline: none;
+}
+
+.demise__node-num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(1.7rem, 3.2vw, 2.35rem);
+  height: clamp(1.7rem, 3.2vw, 2.35rem);
+}
+
+.demise__node-ring {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid var(--riven-gold);
+  box-shadow: inset 0 0 0 1px rgba(201, 163, 106, 0.35);
+  font-size: clamp(0.48rem, 0.95vw, 0.68rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  padding-left: 0.12em;
+}
+
+.demise__node-arc {
+  position: absolute;
+  left: 50%;
+  width: 140%;
+  height: 70%;
+  border: 1px solid var(--riven-gold-soft);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.demise__node--tl .demise__node-arc,
+.demise__node--tr .demise__node-arc {
+  top: -18%;
+  transform: translateX(-50%);
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  clip-path: inset(0 0 45% 0);
+}
+
+.demise__node--bl .demise__node-arc,
+.demise__node--br .demise__node-arc {
+  bottom: -22%;
+  transform: translateX(-50%);
+  border-top-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  clip-path: inset(45% 0 0 0);
+}
+
+.demise__node-title {
+  font-size: clamp(0.55rem, 1.15vw, 0.85rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  padding-right: 0.28em;
+  margin-top: 0.15rem;
+}
+
+.demise__node-blurb {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.48rem, 0.95vw, 0.7rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--riven-gold-soft);
+  line-height: 1.3;
+  max-width: 14em;
+}
+
+/* Node positions — number rings aligned to reference Image 2 */
+.demise__node--tl {
+  top: 17.5%;
+  left: 31.5%;
+  transform: translateX(-50%);
+}
+
+.demise__node--tr {
+  top: 18.5%;
+  left: 70%;
+  transform: translateX(-50%);
+}
+
+.demise__node--bl {
+  top: 69%;
+  left: 28%;
+  transform: translateX(-50%);
+}
+
+.demise__node--br {
+  top: 67.5%;
+  left: 75.5%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 720px) {
+  .demise__brand {
+    width: min(28%, 8.5rem);
+  }
+
+  .demise__books {
+    width: min(16%, 5rem);
+    gap: 0.22rem;
+  }
+
+  .demise__portal {
+    width: min(56%, 18rem);
+    top: 57%;
+  }
+
+  .demise__node {
+    width: min(28%, 9rem);
+  }
+
+  .demise__node--tl {
+    left: 28%;
+    top: 15%;
+  }
+
+  .demise__node--tr {
+    left: 72%;
+    top: 15%;
+  }
+
+  .demise__node--bl {
+    left: 26%;
+    top: 70%;
+  }
+
+  .demise__node--br {
+    left: 76%;
+    top: 68%;
+  }
 }
 
 .demise__panel-note {
@@ -1157,12 +1371,6 @@
   font-style: italic;
   font-size: 1.15em;
   margin-bottom: 0.45rem;
-}
-
-@media (max-width: 640px) {
-  .demise__hit-nav {
-    width: 48%;
-  }
 }
 
 /* ─── Atlas page (three realms + Elysia map) ─────────── */

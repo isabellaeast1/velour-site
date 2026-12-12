@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
 const synopsis = [
   [
@@ -33,38 +33,38 @@ const synopsis = [
   ],
 ]
 
-const sections = [
+const rivenNodes = [
   {
     id: 'characters',
     num: '01',
     title: 'Characters',
     blurb: 'The people who shape the story.',
-    inert: false,
     position: 'tl',
+    clickable: false,
   },
   {
     id: 'atelier',
     num: '02',
     title: 'Atelier',
     blurb: 'Artwork and world lore.',
-    inert: true,
     position: 'tr',
+    clickable: false,
   },
   {
     id: 'lexicon',
     num: '03',
     title: 'Lexicon',
     blurb: 'The language of another world.',
-    inert: false,
     position: 'bl',
+    clickable: false,
   },
   {
     id: 'atlas',
     num: '04',
     title: 'Atlas',
     blurb: 'The lands beyond the pages.',
-    inert: false,
     position: 'br',
+    clickable: true,
   },
 ] as const
 
@@ -81,31 +81,18 @@ const seriesBooks = [
   { id: 'x', label: 'Book X', current: false },
 ] as const
 
-type SectionId = (typeof sections)[number]['id']
-
 type DemiseProps = {
   onNavigateHome?: (hash?: string) => void
   onNavigateAtlas?: () => void
 }
 
 export function Demise({ onNavigateHome, onNavigateAtlas }: DemiseProps) {
-  const [active, setActive] = useState<SectionId | null>(null)
-  const current = sections.find((s) => s.id === active)
-
   useEffect(() => {
     document.title = 'The Riven · Demise · Velour by Elena'
     return () => {
       document.title = 'VELOUR — by Elena'
     }
   }, [])
-
-  const openSection = (id: SectionId) => {
-    if (id === 'atlas') {
-      onNavigateAtlas?.()
-      return
-    }
-    setActive((prev) => (prev === id ? null : id))
-  }
 
   return (
     <div className="demise moonflower-ground" id="demise">
@@ -210,92 +197,95 @@ export function Demise({ onNavigateHome, onNavigateAtlas }: DemiseProps) {
             className="demise__poster"
             src="/images/demise-riven-full.jpg"
             alt="The Riven — stained-glass portal framed by morning-glory vines in a gothic cathedral. Between the living and the dead, where time runs slower."
-            width={2048}
-            height={1152}
+            width={1024}
+            height={576}
+            decoding="async"
+            fetchPriority="high"
           />
 
-          <h2 className="sr-only">The Riven</h2>
+          <div className="demise__ui">
+            <a
+              className="demise__brand"
+              href="/"
+              aria-label="Demise — back to Velour home"
+              onClick={(e) => {
+                e.preventDefault()
+                onNavigateHome?.()
+              }}
+            >
+              <span className="demise__brand-star" aria-hidden>
+                ✦
+              </span>
+              <span className="demise__brand-title">Demise</span>
+              <span className="demise__brand-sub">The Demise Series</span>
+              <span className="demise__brand-rule" aria-hidden />
+            </a>
 
-          <a
-            className="demise__hit demise__hit--brand"
-            href="/"
-            aria-label="Demise — back to Velour home"
-            onClick={(e) => {
-              e.preventDefault()
-              onNavigateHome?.()
-            }}
-          />
-
-          <nav className="demise__series-rail" aria-label="The Demise series">
-            {seriesBooks.map((book) =>
-              book.current ? (
+            <nav className="demise__books" aria-label="The Demise series">
+              <span className="demise__books-rule" aria-hidden />
+              {seriesBooks.map((book) => (
                 <span
                   key={book.id}
-                  className="demise__hit demise__hit--book is-current"
-                  aria-current="page"
+                  className={`demise__book${book.current ? ' is-current' : ''}`}
+                  {...(book.current ? { 'aria-current': 'page' as const } : {})}
                 >
-                  <span className="sr-only">{book.label}</span>
+                  {book.label}
                 </span>
-              ) : (
-                <span
-                  key={book.id}
-                  className="demise__hit demise__hit--book is-soon"
-                  aria-disabled="true"
-                  title="Coming soon"
-                >
-                  <span className="sr-only">{book.label} — coming soon</span>
-                </span>
-              ),
-            )}
-          </nav>
+              ))}
+              <span className="demise__books-foot" aria-hidden>
+                <span className="demise__books-rule" />
+                <span className="demise__books-star">✦</span>
+              </span>
+            </nav>
 
-          {sections.map((section) => {
-            const isActive = active === section.id
-            const className = `demise__hotspot demise__hotspot--${section.position}${
-              isActive ? ' is-active' : ''
-            }${section.inert ? ' is-inert' : ''}`
+            <div className="demise__portal">
+              <h2 className="demise__portal-title">The Riven</h2>
+              <p className="demise__portal-tag">
+                Between the living and the dead, where time runs slower.
+              </p>
+              <span className="demise__ornament" aria-hidden />
+            </div>
 
-            if (section.inert) {
-              return (
-                <div
-                  key={section.id}
-                  className={className}
-                  aria-disabled="true"
-                  aria-label="Atelier"
-                />
+            {rivenNodes.map((node) => {
+              const className = `demise__node demise__node--${node.position}${
+                node.clickable ? ' is-clickable' : ''
+              }`
+              const body = (
+                <>
+                  <span className="demise__node-num" aria-hidden>
+                    <span className="demise__node-arc" />
+                    <span className="demise__node-ring">{node.num}</span>
+                  </span>
+                  <span className="demise__node-title">{node.title}</span>
+                  <span className="demise__node-blurb">{node.blurb}</span>
+                  {(node.position === 'bl' || node.position === 'br') && (
+                    <span className="demise__ornament demise__ornament--node" aria-hidden />
+                  )}
+                </>
               )
-            }
 
-            return (
-              <button
-                key={section.id}
-                type="button"
-                className={className}
-                aria-label={`${section.title}. ${section.blurb}`}
-                aria-pressed={active === section.id}
-                onClick={() => openSection(section.id)}
-              >
-                <span className="sr-only">
-                  {section.title}. {section.blurb}
-                </span>
-              </button>
-            )
-          })}
+              if (node.clickable) {
+                return (
+                  <button
+                    key={node.id}
+                    type="button"
+                    className={className}
+                    aria-label={`${node.title}. ${node.blurb}`}
+                    onClick={() => onNavigateAtlas?.()}
+                  >
+                    {body}
+                  </button>
+                )
+              }
+
+              return (
+                <div key={node.id} className={className} aria-hidden={false}>
+                  {body}
+                </div>
+              )
+            })}
+          </div>
         </motion.div>
-
-        {current && !current.inert && current.id !== 'atlas' ? (
-          <motion.div
-            key={current.id}
-            className="demise__panel"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <p className="demise__panel-num">{current.num}</p>
-            <h2 className="demise__panel-title">{current.title}</h2>
-            <p className="demise__panel-blurb">{current.blurb}</p>
-          </motion.div>
-        ) : null}
       </div>
     </div>
   )
