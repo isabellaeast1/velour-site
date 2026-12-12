@@ -2,18 +2,20 @@ import { useCallback, useEffect, useState } from 'react'
 import './App.css'
 import { About } from './components/About'
 import { Atlas } from './components/Atlas'
+import { Characters } from './components/Characters'
 import { Demise } from './components/Demise'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
 import { Series } from './components/Series'
 
-type Route = 'home' | 'demise' | 'atlas' | 'elysia'
+type Route = 'home' | 'demise' | 'atlas' | 'elysia' | 'characters'
 
 function readRoute(): Route {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
   if (path === '/atlas/elysia' || path === '/demise/atlas/elysia') return 'elysia'
   if (path === '/atlas' || path === '/demise/atlas') return 'atlas'
+  if (path === '/characters' || path === '/demise/characters') return 'characters'
   if (path === '/demise' || path === '/portal') return 'demise'
   if (window.location.hash === '#portal' || window.location.hash === '#demise') {
     return 'demise'
@@ -80,6 +82,11 @@ export default function App() {
     setRoute('atlas')
   }, [])
 
+  const goCharacters = useCallback(() => {
+    navigate('/characters')
+    setRoute('characters')
+  }, [])
+
   const goElysia = useCallback(() => {
     navigate('/atlas/elysia')
     setRoute('elysia')
@@ -96,8 +103,18 @@ export default function App() {
     )
   }
 
+  if (route === 'characters') {
+    return <Characters onBackToRiven={goDemise} />
+  }
+
   if (route === 'demise') {
-    return <Demise onNavigateHome={goHome} onNavigateAtlas={goAtlas} />
+    return (
+      <Demise
+        onNavigateHome={goHome}
+        onNavigateAtlas={goAtlas}
+        onNavigateCharacters={goCharacters}
+      />
+    )
   }
 
   return (
