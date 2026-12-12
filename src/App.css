@@ -2078,11 +2078,9 @@
   filter: none;
 }
 
-/* Sarah: static painting + cloth overlay (+ candle / hair ambience) */
+/* Sarah: static painting underlay + cloth-only lift */
 .char-poster__painting,
-.char-poster__cloth,
-.char-poster__candle,
-.char-poster__hair {
+.char-poster__cloth {
   position: absolute;
   z-index: 1;
   line-height: 0;
@@ -2090,9 +2088,7 @@
 }
 
 .char-poster__painting img,
-.char-poster__cloth img,
-.char-poster__candle-flame,
-.char-poster__hair img {
+.char-poster__cloth img {
   display: block;
   width: 100%;
   height: 100%;
@@ -2162,119 +2158,6 @@
   }
 }
 
-/* Candle flame — continuous subtle flicker; tiny warm glow only */
-.char-poster__candle {
-  z-index: 4;
-  overflow: visible;
-}
-
-.char-poster__candle-flame {
-  transform-origin: 50% 100%;
-  animation: char-candle-flicker 2.4s ease-in-out infinite;
-  mix-blend-mode: screen;
-}
-
-.char-poster__candle-glow {
-  position: absolute;
-  left: 50%;
-  top: 70%;
-  width: 220%;
-  height: 180%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 186, 96, 0.22) 0%,
-    rgba(255, 140, 60, 0.08) 45%,
-    transparent 72%
-  );
-  animation: char-candle-glow 2.8s ease-in-out infinite;
-  pointer-events: none;
-  mix-blend-mode: soft-light;
-}
-
-@keyframes char-candle-flicker {
-  0%,
-  100% {
-    transform: scaleY(1) scaleX(1) translateX(0);
-    opacity: 0.92;
-  }
-  18% {
-    transform: scaleY(1.06) scaleX(0.96) translateX(2%);
-    opacity: 1;
-  }
-  42% {
-    transform: scaleY(0.94) scaleX(1.04) translateX(-2%);
-    opacity: 0.88;
-  }
-  67% {
-    transform: scaleY(1.08) scaleX(0.97) translateX(1%);
-    opacity: 0.98;
-  }
-  85% {
-    transform: scaleY(0.97) scaleX(1.02) translateX(-1%);
-    opacity: 0.9;
-  }
-}
-
-@keyframes char-candle-glow {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  40% {
-    opacity: 0.8;
-    transform: translate(-50%, -50%) scale(1.06);
-  }
-  70% {
-    opacity: 0.5;
-    transform: translate(-50%, -50%) scale(0.96);
-  }
-}
-
-/* Hair — original curl cutout; very slight idle drift, a bit more during reveal */
-.char-poster__hair {
-  z-index: 2;
-  overflow: visible;
-  transform-origin: 30% 15%;
-  animation: char-hair-idle 7.5s ease-in-out infinite;
-}
-
-.char-poster__hair img {
-  opacity: 0.92;
-}
-
-.char-poster__hair.is-revealed {
-  animation: char-hair-breeze 3.2s ease-in-out 1 forwards,
-    char-hair-idle 7.5s ease-in-out 3.2s infinite;
-}
-
-@keyframes char-hair-idle {
-  0%,
-  100% {
-    transform: rotate(0deg) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: rotate(0.35deg) translate3d(0.15%, -0.1%, 0);
-  }
-}
-
-@keyframes char-hair-breeze {
-  0% {
-    transform: rotate(0deg) translate3d(0, 0, 0);
-  }
-  30% {
-    transform: rotate(-0.9deg) translate3d(-0.35%, 0.15%, 0);
-  }
-  65% {
-    transform: rotate(1.1deg) translate3d(0.55%, -0.2%, 0);
-  }
-  100% {
-    transform: rotate(0.2deg) translate3d(0.1%, 0, 0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .char-poster__cloth {
     transition: opacity 0.4s ease;
@@ -2285,11 +2168,7 @@
     opacity: 0;
   }
 
-  .char-poster__cloth.is-revealed img,
-  .char-poster__candle-flame,
-  .char-poster__candle-glow,
-  .char-poster__hair,
-  .char-poster__hair.is-revealed {
+  .char-poster__cloth.is-revealed img {
     animation: none;
   }
 }

@@ -154,52 +154,6 @@ export function CharacterPoster({ character }: CharacterPosterProps) {
               draggable={false}
             />
           </button>
-
-          {easel.candleFlame ? (
-            <div
-              className="char-poster__candle"
-              style={{
-                left: `${easel.candleFlame.left}%`,
-                top: `${easel.candleFlame.top}%`,
-                width: `${easel.candleFlame.width}%`,
-                height: `${easel.candleFlame.height}%`,
-              }}
-              aria-hidden
-            >
-              <img
-                className="char-poster__candle-flame"
-                src={easel.candleFlame.src}
-                alt=""
-                decoding="async"
-                draggable={false}
-              />
-              <span className="char-poster__candle-glow" />
-            </div>
-          ) : null}
-
-          {easel.hair ? (
-            <div
-              className={
-                paintingRevealed
-                  ? 'char-poster__hair is-revealed'
-                  : 'char-poster__hair'
-              }
-              style={{
-                left: `${easel.hair.left}%`,
-                top: `${easel.hair.top}%`,
-                width: `${easel.hair.width}%`,
-                height: `${easel.hair.height}%`,
-              }}
-              aria-hidden
-            >
-              <img
-                src={easel.hair.src}
-                alt=""
-                decoding="async"
-                draggable={false}
-              />
-            </div>
-          ) : null}
         </>
       ) : null}
 
