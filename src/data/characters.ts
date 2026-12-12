@@ -10,21 +10,18 @@ export type CharacterSection = {
   body?: string
 }
 
-/**
- * Interactive easel cloth reveal — painting stays a static layer;
- * only the extracted cloth overlay moves.
- */
+/** Interactive easel cloth reveal — percentages relative to intro art box */
 export type CharacterEaselReveal = {
-  /** Hotspot / cloth+painting stack box as % of the poster art */
+  /** Exact covered easel crop matching the intro art region */
+  coveredSrc: string
+  /** Fully uncovered painting reference */
+  revealedSrc: string
+  revealedAlt: string
+  /** Hotspot box as % of the poster art */
   left: number
   top: number
   width: number
   height: number
-  /** Static uncovered painting (never animated / never regenerated) */
-  paintingSrc: string
-  paintingAlt: string
-  /** Cloth-only RGBA cut from the original artwork */
-  clothSrc: string
 }
 
 export type CharacterEntry = {
@@ -92,14 +89,14 @@ export const characters: CharacterEntry[] = [
     traits: ['Vivacious', 'Artistic', 'Unyielding'],
     sections: characterSections,
     easelReveal: {
+      coveredSrc: '/images/characters/sarah-briar-easel-covered.jpg',
+      revealedSrc: '/images/characters/sarah-briar-painting-revealed.png',
+      revealedAlt:
+        'Charcoal sketch on Sarah’s easel — a gaunt grinning face with hollow eyes, fully uncovered.',
       left: 81.3906,
       top: 27.1484,
       width: 18.3027,
       height: 42.1875,
-      paintingSrc: '/images/characters/sarah-briar-painting-static.png',
-      paintingAlt:
-        'Charcoal sketch on Sarah’s easel — a gaunt grinning face with hollow eyes, fully uncovered.',
-      clothSrc: '/images/characters/sarah-briar-cloth.png',
     },
   },
 ]

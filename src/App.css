@@ -2078,33 +2078,31 @@
   filter: none;
 }
 
-/* Sarah: static painting underlay + cloth-only lift */
-.char-poster__painting,
-.char-poster__cloth {
+/* Sarah easel: cloth lifts to reveal the uncovered painting */
+.char-poster__easel {
   position: absolute;
   z-index: 1;
+  overflow: hidden;
+  pointer-events: auto;
   line-height: 0;
-  pointer-events: none;
 }
 
-.char-poster__painting img,
-.char-poster__cloth img {
-  display: block;
+.char-poster__easel-revealed,
+.char-poster__easel-cloth img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-.char-poster__painting {
-  z-index: 1;
-  overflow: hidden;
-}
-
-/* Cloth is the only clickable overlay — lifts up per reference video (~3s) */
-.char-poster__cloth {
-  z-index: 3;
+.char-poster__easel-cloth {
+  position: absolute;
+  inset: 0;
   margin: 0;
   padding: 0;
   border: 0;
@@ -2112,64 +2110,43 @@
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
-  pointer-events: auto;
-  overflow: visible;
-  transform-origin: 50% 0%;
-  transform: translate3d(0, 0, 0) scaleY(1) rotate(0deg);
-  opacity: 1;
+  transform-origin: 12% 8%;
   transition:
-    transform 3s cubic-bezier(0.4, 0.05, 0.35, 1),
-    opacity 2.4s ease 0.55s;
+    transform 1.15s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.85s ease 0.12s,
+    filter 1s ease;
+  /* Diagonal peel along the draped cloth edge */
+  clip-path: polygon(-8% -8%, 108% -8%, 108% 108%, -8% 108%);
+  transition-property: transform, opacity, filter, clip-path;
 }
 
-.char-poster__cloth:focus-visible {
+.char-poster__easel-cloth:focus-visible {
   outline: 1px solid rgba(228, 196, 122, 0.85);
   outline-offset: 2px;
 }
 
-.char-poster__cloth:not(:disabled):hover img {
-  filter: brightness(1.03);
+.char-poster__easel-cloth:not(:disabled):hover {
+  filter: brightness(1.04);
 }
 
-.char-poster__cloth.is-revealed {
-  /* Upward bunch → crest → fall behind/right, matching reference timing */
-  transform: translate3d(18%, -118%, 0) scaleY(0.22) scaleX(0.85) rotate(14deg);
+.char-poster__easel.is-revealed .char-poster__easel-cloth {
+  transform: translate(-18%, -22%) rotate(-9deg) scale(1.04);
   opacity: 0;
+  filter: brightness(1.05);
+  clip-path: polygon(-20% -30%, 55% -40%, 10% 35%, -25% 50%);
   pointer-events: none;
   cursor: default;
 }
 
-.char-poster__cloth.is-revealed img {
-  animation: char-cloth-bunch 3s cubic-bezier(0.4, 0.05, 0.35, 1) forwards;
-}
-
-@keyframes char-cloth-bunch {
-  0% {
-    transform: translateY(0) scaleY(1);
-  }
-  35% {
-    transform: translateY(-8%) scaleY(0.72);
-  }
-  60% {
-    transform: translateY(-4%) scaleY(0.4);
-  }
-  100% {
-    transform: translateY(0) scaleY(0.28);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .char-poster__cloth {
-    transition: opacity 0.4s ease;
-  }
-
-  .char-poster__cloth.is-revealed {
+  .char-poster__easel-cloth {
+    transition: opacity 0.35s ease;
     transform: none;
-    opacity: 0;
   }
 
-  .char-poster__cloth.is-revealed img {
-    animation: none;
+  .char-poster__easel.is-revealed .char-poster__easel-cloth {
+    transform: none;
+    clip-path: none;
   }
 }
 

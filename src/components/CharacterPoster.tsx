@@ -108,53 +108,44 @@ export function CharacterPoster({ character }: CharacterPosterProps) {
       />
 
       {easel ? (
-        <>
-          {/* Static painting underlay — never moves or regenerates */}
-          <div
-            className="char-poster__painting"
-            style={{
-              left: `${easel.left}%`,
-              top: `${easel.top}%`,
-              width: `${easel.width}%`,
-              height: `${easel.height}%`,
-            }}
-            aria-hidden={!paintingRevealed}
-          >
-            <img
-              src={easel.paintingSrc}
-              alt={paintingRevealed ? easel.paintingAlt : ''}
-              decoding="async"
-              draggable={false}
-            />
-          </div>
-
-          {/* Cloth-only overlay — primary motion from reference video */}
+        <div
+          className={
+            paintingRevealed
+              ? 'char-poster__easel is-revealed'
+              : 'char-poster__easel'
+          }
+          style={{
+            left: `${easel.left}%`,
+            top: `${easel.top}%`,
+            width: `${easel.width}%`,
+            height: `${easel.height}%`,
+          }}
+        >
+          <img
+            className="char-poster__easel-revealed"
+            src={easel.revealedSrc}
+            alt={paintingRevealed ? easel.revealedAlt : ''}
+            decoding="async"
+            draggable={false}
+          />
           <button
             type="button"
-            className={
-              paintingRevealed
-                ? 'char-poster__cloth is-revealed'
-                : 'char-poster__cloth'
-            }
-            style={{
-              left: `${easel.left}%`,
-              top: `${easel.top}%`,
-              width: `${easel.width}%`,
-              height: `${easel.height}%`,
-            }}
+            className="char-poster__easel-cloth"
             aria-label="Lift the cloth to reveal the painting"
             aria-expanded={paintingRevealed}
+            aria-controls={`easel-reveal-${character.id}`}
             disabled={paintingRevealed}
             onClick={() => setPaintingRevealed(true)}
           >
             <img
-              src={easel.clothSrc}
+              id={`easel-reveal-${character.id}`}
+              src={easel.coveredSrc}
               alt=""
               decoding="async"
               draggable={false}
             />
           </button>
-        </>
+        </div>
       ) : null}
 
       <div className="char-poster__ui">
