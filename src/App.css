@@ -2078,10 +2078,169 @@
   filter: none;
 }
 
+/*
+ * Sarah layered animation — intro art stays byte-identical.
+ * Overlays are cut from existing pixels; painting underlay is static.
+ */
+.char-poster__painting,
+.char-poster__cloth,
+.char-poster__candle,
+.char-poster__hair {
+  position: absolute;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.char-poster__painting img,
+.char-poster__cloth img,
+.char-poster__candle-flame,
+.char-poster__hair img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.char-poster__painting {
+  z-index: 1;
+  overflow: hidden;
+}
+
+.char-poster__hair {
+  z-index: 2;
+  overflow: visible;
+  transform-origin: 20% 10%;
+  animation: char-hair-idle 8s ease-in-out infinite;
+}
+
+.char-poster__hair img {
+  opacity: 0.88;
+}
+
+.char-poster__hair.is-revealing {
+  animation: char-hair-breeze 3.5s ease-out 1 forwards;
+}
+
+@keyframes char-hair-idle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0.12%, 0.2%, 0) rotate(0.25deg);
+  }
+}
+
+@keyframes char-hair-breeze {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  40% {
+    transform: translate3d(0.45%, 0.7%, 0) rotate(-0.6deg);
+  }
+  100% {
+    transform: translate3d(0.2%, 0.9%, 0) rotate(0.15deg);
+  }
+}
+
+/* Cloth: up + slightly right, ~3s, scaleY bunching (video-matched) */
+.char-poster__cloth {
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  pointer-events: auto;
+  overflow: visible;
+  transform-origin: 50% 0%;
+  transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+  opacity: 1;
+  transition:
+    transform 3s cubic-bezier(0.4, 0.05, 0.35, 1),
+    opacity 2.2s ease 0.65s;
+}
+
+.char-poster__cloth:focus-visible {
+  outline: 1px solid rgba(228, 196, 122, 0.85);
+  outline-offset: 2px;
+}
+
+.char-poster__cloth:not(:disabled):hover img {
+  filter: brightness(1.03);
+}
+
+.char-poster__cloth.is-revealed {
+  transform: translate3d(8%, -118%, 0) scale(0.88, 0.22) rotate(6deg);
+  opacity: 0;
+  pointer-events: none;
+  cursor: default;
+}
+
+.char-poster__cloth.is-revealed img {
+  animation: char-cloth-bunch 3s cubic-bezier(0.4, 0.05, 0.35, 1) forwards;
+}
+
+@keyframes char-cloth-bunch {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  60% {
+    transform: translateY(-4%) scaleY(0.55);
+  }
+  100% {
+    transform: translateY(0) scaleY(0.28);
+  }
+}
+
+.char-poster__candle {
+  z-index: 4;
+  overflow: visible;
+}
+
+.char-poster__candle-flame {
+  transform-origin: 50% 85%;
+  mix-blend-mode: screen;
+  animation: char-candle-flicker 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes char-candle-flicker {
+  0% {
+    transform: translateX(-2%) scale(0.97, 0.95);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translateX(2%) scale(1.03, 1.05);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .char-poster__cloth {
+    transition: opacity 0.4s ease;
+  }
+
+  .char-poster__cloth.is-revealed {
+    transform: none;
+    opacity: 0;
+  }
+
+  .char-poster__cloth.is-revealed img,
+  .char-poster__candle-flame,
+  .char-poster__hair,
+  .char-poster__hair.is-revealing {
+    animation: none;
+  }
+}
+
 .char-poster__ui {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 5;
   pointer-events: none;
   line-height: normal;
   color: var(--char-ivory);
