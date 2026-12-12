@@ -102,6 +102,14 @@ export function Demise({
 
   return (
     <div className="demise moonflower-ground" id="demise">
+      <button
+        type="button"
+        className="demise__home-back"
+        onClick={() => onNavigateHome?.()}
+      >
+        ← Back to Home
+      </button>
+
       <motion.section
         className="demise__intro"
         aria-labelledby="demise-title"
