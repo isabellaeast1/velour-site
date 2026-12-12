@@ -1333,18 +1333,33 @@
   min-width: 720px;
 }
 
+/* Demise series page ONLY — Moonflower synopsis floral/cathedral plate */
 .demise__synopsis {
   position: relative;
   z-index: 1;
-  width: min(42rem, 100%);
+  width: 100%;
   margin: 0 auto;
-  padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 3vw, 1.5rem)
+  padding: clamp(3rem, 8vw, 5rem) clamp(1.25rem, 5vw, 3rem)
     clamp(2.5rem, 6vw, 4rem);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.85rem;
+  box-sizing: border-box;
+  /* Exact supplied vertical plate — Demise synopsis only; not shared/global */
+  background-color: #080604;
+  background-image: url('/images/demise-moonflower-section.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.demise__synopsis > .eyebrow,
+.demise__synopsis-title,
+.demise__synopsis-credit,
+.demise__synopsis-body {
+  width: min(42rem, 100%);
 }
 
 .demise__synopsis-title {
@@ -1369,7 +1384,6 @@
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  width: 100%;
   text-align: left;
 }
 
