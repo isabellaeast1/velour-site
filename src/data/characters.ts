@@ -125,4 +125,41 @@ export const characters: CharacterEntry[] = [
     traits: ['Tenacious', 'Observant', 'Disciplined'],
     sections: characterSections,
   },
+  {
+    id: 'chanel-holland',
+    name: 'Chanel Holland',
+    num: '06',
+    introArtSrc: '/images/characters/chanel-holland.jpg',
+    introArtAlt:
+      'Chanel Holland — messy pink hair, freckles, gold hoops and cameo necklace, a lace-trimmed bustier under a brown leather jacket, looking back over her shoulder beside pink camellias and a golden fracture revealing shopping bags, perfume, and a notebook.',
+    quote:
+      'Kindness costs nothing, but it can change everything.',
+    quoteLines: [
+      'Kindness costs nothing,',
+      'but it can change',
+      'everything.',
+    ],
+    traits: ['Kindhearted', 'Artistic', 'Thoughtful'],
+    sections: characterSections,
+  },
+  {
+    id: 'valeri-everson',
+    name: 'Valeri Everson',
+    num: '07',
+    introArtSrc: '/images/characters/valeri-everson.jpg',
+    introArtAlt:
+      'Valeri Everson — dark wavy hair, gold hoops and a cross pendant, a shimmering black bodice under a burgundy fur coat, looking back over her shoulder beside white magnolias and a golden fracture revealing shopping bags, a crucifix, candlelight, a leather book, and pearls.',
+    quote:
+      'Purity is a standard I expect from myself—and everyone else.',
+    quoteLines: [
+      'Purity',
+      'is a standard',
+      'I expect',
+      'from myself—',
+      'and everyone',
+      'else.',
+    ],
+    traits: ['Manipulative', 'Ambitious', 'Devoted'],
+    sections: characterSections,
+  },
 ]
