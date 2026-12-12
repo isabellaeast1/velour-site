@@ -82,6 +82,12 @@ export function CharacterPoster({ character }: CharacterPosterProps) {
   const nameParts = character.name.split(/\s+/)
   const firstName = nameParts[0] ?? character.name
   const restName = nameParts.slice(1).join(' ')
+  const quoteLines =
+    character.quoteLines && character.quoteLines.length > 0
+      ? character.quoteLines
+      : character.quote
+        ? [character.quote]
+        : null
 
   return (
     <article
@@ -109,14 +115,15 @@ export function CharacterPoster({ character }: CharacterPosterProps) {
           <p className="char-poster__kicker">Character Introduction</p>
         </header>
 
-        {character.quote ? (
+        {quoteLines ? (
           <blockquote className="char-poster__quote">
             <p>
-              I will fight for my life,
-              <br />
-              but I will fight harder
-              <br />
-              for the people I love.
+              {quoteLines.map((line, i) => (
+                <span key={`${character.id}-quote-${i}`}>
+                  {i > 0 ? <br /> : null}
+                  {line}
+                </span>
+              ))}
             </p>
           </blockquote>
         ) : null}

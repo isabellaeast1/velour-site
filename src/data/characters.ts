@@ -21,6 +21,8 @@ export type CharacterEntry = {
   /** Optional epithet under the name */
   epithet?: string
   quote?: string
+  /** Optional line breaks for the poster quote (preserves designed wrapping) */
+  quoteLines?: string[]
   traits?: string[]
   sections?: CharacterSection[]
   /** Legacy directory fields (optional) */
@@ -29,6 +31,13 @@ export type CharacterEntry = {
   portraitSrc?: string
   portraitAlt?: string
 }
+
+const characterSections: CharacterSection[] = [
+  { id: 'identity', label: 'Identity' },
+  { id: 'quotes', label: 'Quotes' },
+  { id: 'aspirations', label: 'Aspirations' },
+  { id: 'flora', label: 'Flora' },
+]
 
 export const characters: CharacterEntry[] = [
   {
@@ -40,12 +49,28 @@ export const characters: CharacterEntry[] = [
       'Kiana Aoibhe — auburn curls and a burgundy strapless gown, looking back over her shoulder beside a golden fracture of light, moonflowers, and a dim pool room.',
     quote:
       'I will fight for my life, but I will fight harder for the people I love.',
-    traits: ['Resilient', 'Persistent', 'Discerning'],
-    sections: [
-      { id: 'identity', label: 'Identity' },
-      { id: 'quotes', label: 'Quotes' },
-      { id: 'aspirations', label: 'Aspirations' },
-      { id: 'flora', label: 'Flora' },
+    quoteLines: [
+      'I will fight for my life,',
+      'but I will fight harder',
+      'for the people I love.',
     ],
+    traits: ['Resilient', 'Persistent', 'Discerning'],
+    sections: characterSections,
+  },
+  {
+    id: 'sarah-briar',
+    name: 'Sarah Briar',
+    num: '02',
+    introArtSrc: '/images/characters/sarah-briar.jpg',
+    introArtAlt:
+      'Sarah Briar — dark curly hair, gold hoop earrings, and an ivory off-shoulder wrap, looking back over her shoulder beside a golden fracture revealing an easel, brushes, and candlelight, with red-orange zinnias.',
+    quote:
+      'Grief may have changed me, but it will never silence my joy.',
+    quoteLines: [
+      'Grief may have changed me,',
+      'but it will never silence my joy.',
+    ],
+    traits: ['Vivacious', 'Artistic', 'Unyielding'],
+    sections: characterSections,
   },
 ]
