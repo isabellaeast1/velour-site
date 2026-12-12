@@ -73,4 +73,24 @@ export const characters: CharacterEntry[] = [
     traits: ['Vivacious', 'Artistic', 'Unyielding'],
     sections: characterSections,
   },
+  {
+    id: 'bella-briar',
+    name: 'Bella Briar',
+    num: '03',
+    introArtSrc: '/images/characters/bella-briar.jpg',
+    introArtAlt:
+      'Bella Briar — dark glossy curls, silver hoop earrings, and a burgundy halter, lit by candlelight beside stacked books, a mortar and pestle, lavender sprigs, and a golden fracture of light.',
+    quote:
+      'Some truths are not spoken—they are felt, practiced, and called into being.',
+    quoteLines: [
+      'Some truths',
+      'are not spoken—',
+      'they are felt,',
+      'practiced,',
+      'and called',
+      'into being.',
+    ],
+    traits: ['Introspective', 'Devoted', 'Intuitive'],
+    sections: characterSections,
+  },
 ]
